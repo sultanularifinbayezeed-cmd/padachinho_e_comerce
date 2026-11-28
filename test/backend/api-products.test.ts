@@ -1,12 +1,26 @@
 import { GET } from "@/app/api/products/route";
 
+interface ProductSummary {
+  name: string;
+  description: string;
+  category: string;
+  discountPercent: number;
+  isFlashDeal?: boolean;
+}
+
+interface ProductsResponse {
+  success: boolean;
+  count: number;
+  products: ProductSummary[];
+}
+
 describe("GET /api/products API Route", () => {
   it("returns all products successfully", async () => {
     const request = new Request("http://localhost:3000/api/products");
     const response = await GET(request);
 
     expect(response.status).toBe(200);
-    const data = await response.json();
+    const data = (await response.json()) as ProductsResponse;
 
     expect(data.success).toBe(true);
     expect(typeof data.count).toBe("number");
@@ -19,10 +33,10 @@ describe("GET /api/products API Route", () => {
     const response = await GET(request);
 
     expect(response.status).toBe(200);
-    const data = await response.json();
+    const data = (await response.json()) as ProductsResponse;
 
     expect(data.success).toBe(true);
-    data.products.forEach((product: any) => {
+    data.products.forEach((product) => {
       const match =
         product.name.toLowerCase().includes("shoe") ||
         product.description.toLowerCase().includes("shoe") ||
@@ -36,10 +50,10 @@ describe("GET /api/products API Route", () => {
     const response = await GET(request);
 
     expect(response.status).toBe(200);
-    const data = await response.json();
+    const data = (await response.json()) as ProductsResponse;
 
     expect(data.success).toBe(true);
-    data.products.forEach((product: any) => {
+    data.products.forEach((product) => {
       const isDeal = product.isFlashDeal || product.discountPercent > 0;
       expect(isDeal).toBe(true);
     });

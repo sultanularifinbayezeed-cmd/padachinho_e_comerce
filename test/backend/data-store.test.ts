@@ -19,7 +19,7 @@ describe("Backend Data Store (Local Fallback & Operations)", () => {
 
   it("retrieves a single product by id", async () => {
     const all = await getAllProductsFromStore();
-    const targetId = all[0].id;
+    const targetId = String(all[0].id ?? "");
 
     const product = await getProductByIdFromStore(targetId);
     expect(product).not.toBeNull();

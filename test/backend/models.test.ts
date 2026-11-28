@@ -2,6 +2,11 @@ import { CouponModel } from "@/models/Coupon";
 import { CustomerModel } from "@/models/Customer";
 import { OrderModel } from "@/models/Order";
 
+/** The subset of a Mongoose ValidationError that these tests inspect. */
+interface ValidationErrorLike {
+  errors: Record<string, unknown>;
+}
+
 describe("Mongoose Database Models & Schema Validations", () => {
   describe("CouponModel", () => {
     it("validates required fields and defaults", () => {
@@ -19,11 +24,11 @@ describe("Mongoose Database Models & Schema Validations", () => {
 
     it("fails validation if required fields are missing", async () => {
       const coupon = new CouponModel({});
-      let error: any = null;
+      let error: ValidationErrorLike | null = null;
       try {
         await coupon.validate();
       } catch (err) {
-        error = err;
+        error = err as ValidationErrorLike;
       }
 
       expect(error).toBeDefined();
@@ -48,11 +53,11 @@ describe("Mongoose Database Models & Schema Validations", () => {
 
     it("fails validation if email or name is missing", async () => {
       const customer = new CustomerModel({});
-      let error: any = null;
+      let error: ValidationErrorLike | null = null;
       try {
         await customer.validate();
       } catch (err) {
-        error = err;
+        error = err as ValidationErrorLike;
       }
 
       expect(error).toBeDefined();

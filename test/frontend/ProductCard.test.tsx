@@ -2,9 +2,11 @@ import React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import ProductCard from "@/components/ProductCard";
+import type { Product } from "@/app/data/products";
 import * as CartContextModule from "@/app/context/CartContext";
+import { createMockCart } from "./cartMock";
 
-const mockProduct = {
+const mockProduct: Product = {
   id: "test-shoe-1",
   name: "Classic Leather Sneaker",
   slug: "classic-leather-sneaker",
@@ -17,23 +19,23 @@ const mockProduct = {
   images: ["/shose4.png"],
   colors: [{ name: "Brown", hex: "#78350f" }],
   sizes: ["39", "40", "41", "42"],
-  category: "sneakers",
-  isNew: false,
+  category: "Canvas Sneakers",
+  gender: "Unisex",
+  isNewArrival: false,
   isBestSeller: true,
   description: "Premium handcrafted leather shoes",
-  details: ["Genuine leather", "Cushioned insole"],
+  features: ["Genuine leather", "Cushioned insole"],
   inStock: true,
+  sku: "TEST-001",
+  material: "Leather",
+  soleType: "Rubber",
 };
 
 describe("ProductCard component", () => {
   it("renders product name, price, and discount badge", () => {
-    vi.spyOn(CartContextModule, "useCart").mockReturnValue({
-      addToCart: vi.fn(),
-      toggleWishlist: vi.fn(),
-      isInWishlist: () => false,
-    } as any);
+    vi.spyOn(CartContextModule, "useCart").mockReturnValue(createMockCart());
 
-    render(<ProductCard product={mockProduct as any} />);
+    render(<ProductCard product={mockProduct} />);
 
     expect(screen.getByText("Classic Leather Sneaker")).toBeInTheDocument();
     expect(screen.getByText(/2,490/)).toBeInTheDocument();
@@ -43,13 +45,11 @@ describe("ProductCard component", () => {
 
   it("calls addToCart with selected size when Add to Bag is clicked", () => {
     const addToCart = vi.fn();
-    vi.spyOn(CartContextModule, "useCart").mockReturnValue({
-      addToCart,
-      toggleWishlist: vi.fn(),
-      isInWishlist: () => false,
-    } as any);
+    vi.spyOn(CartContextModule, "useCart").mockReturnValue(
+      createMockCart({ addToCart })
+    );
 
-    render(<ProductCard product={mockProduct as any} />);
+    render(<ProductCard product={mockProduct} />);
 
     // Click size 42
     const size42Btn = screen.getByRole("button", { name: "42" });
@@ -71,13 +71,11 @@ describe("ProductCard component", () => {
 
   it("toggles wishlist when heart icon is clicked", () => {
     const toggleWishlist = vi.fn();
-    vi.spyOn(CartContextModule, "useCart").mockReturnValue({
-      addToCart: vi.fn(),
-      toggleWishlist,
-      isInWishlist: () => false,
-    } as any);
+    vi.spyOn(CartContextModule, "useCart").mockReturnValue(
+      createMockCart({ toggleWishlist })
+    );
 
-    render(<ProductCard product={mockProduct as any} />);
+    render(<ProductCard product={mockProduct} />);
 
     const wishlistBtn = screen.getByRole("button", {
       name: /add to wishlist/i,

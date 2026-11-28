@@ -113,17 +113,21 @@ describe("Backend Auth Utilities", () => {
 
   describe("Role-based Authorization Check", () => {
     it("allows super_admin for any permissions", () => {
-      expect(hasAdminPermission("super_admin", ["manager"])).toBe(true);
+      expect(hasAdminPermission("super_admin", ["order_manager"])).toBe(true);
       expect(hasAdminPermission("super_admin", ["support"])).toBe(true);
     });
 
     it("allows roles that are explicitly listed", () => {
-      expect(hasAdminPermission("manager", ["manager", "admin"])).toBe(true);
+      expect(
+        hasAdminPermission("product_manager", ["order_manager", "product_manager"])
+      ).toBe(true);
       expect(hasAdminPermission("support", ["support"])).toBe(true);
     });
 
     it("denies roles that are not listed", () => {
-      expect(hasAdminPermission("support", ["manager", "admin"])).toBe(false);
+      expect(
+        hasAdminPermission("support", ["product_manager", "order_manager"])
+      ).toBe(false);
     });
   });
 });
