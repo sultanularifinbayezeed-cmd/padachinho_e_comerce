@@ -21,7 +21,7 @@ docs/
 ├── 02_process_model.md            <- Incremental Process Model & Justification
 ├── 03_prototype.md                <- UI Wireframes, Screen Layouts & Design Tokens
 ├── 04_design_patterns_and_uml.md  <- Gang of Four (GoF) Patterns & Mermaid UML
-├── 05_testing.md                  <- TDD, Vitest, Jest, Selenium & Coverage Matrix
+├── 05_testing.md                  <- TLD, Vitest, Jest, Selenium & Coverage Matrix
 ├── 06_configuration_management.md <- Git Branching, PR Reviews & Merge Conflicts
 ├── 07_self_directed_learning.md   <- New Tool Analysis (Turbopack / Vitest)
 ├── 08_reflection_essay.md         <- Reflection Essay & Learning Log (CO4, PO12)
