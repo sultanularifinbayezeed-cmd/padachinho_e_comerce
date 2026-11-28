@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { cookies } from "next/headers";
-import { ADMIN_COOKIE_NAME, getAdminSession } from "@/lib/auth";
+import { ADMIN_COOKIE_NAME } from "@/lib/auth";
 
 export async function POST() {
   try {
@@ -17,9 +18,9 @@ export async function POST() {
       success: true,
       message: "Admin logged out successfully.",
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to log out admin" },
+      { error: getErrorMessage(error, "Failed to log out admin") },
       { status: 500 }
     );
   }

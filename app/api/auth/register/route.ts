@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { cookies } from "next/headers";
 import {
   getCustomerByEmailFromStore,
   createCustomerInStore,
-  getAllProductsFromStore,
 } from "@/lib/data-store";
 import { hashPassword, createCustomerToken, CUSTOMER_COOKIE_NAME } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -86,10 +86,10 @@ export async function POST(request: Request) {
     });
 
     const token = createCustomerToken({
-      id: newCustomer._id || newCustomer.id,
+      id: String(newCustomer._id || newCustomer.id || ""),
       email: newCustomer.email,
       name: newCustomer.name,
-      phone: newCustomer.phone,
+      phone: String(newCustomer.phone || ""),
     });
 
     const cookieStore = await cookies();
@@ -116,10 +116,10 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("Register error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to register account" },
+      { error: getErrorMessage(error, "Failed to register account") },
       { status: 500 }
     );
   }

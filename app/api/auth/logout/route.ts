@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { cookies } from "next/headers";
 import { CUSTOMER_COOKIE_NAME } from "@/lib/auth";
 
@@ -17,9 +18,9 @@ export async function POST() {
       success: true,
       message: "Customer session logged out successfully.",
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to log out" },
+      { error: getErrorMessage(error, "Failed to log out") },
       { status: 500 }
     );
   }

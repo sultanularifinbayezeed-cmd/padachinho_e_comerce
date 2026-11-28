@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { getCustomerSession, hashPassword, comparePassword } from "@/lib/auth";
 import { getCustomerByIdFromStore, updateCustomerInStore } from "@/lib/data-store";
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
     const session = await getCustomerSession();
     if (!session) {
@@ -26,9 +27,9 @@ export async function GET(request: Request) {
         createdAt: customer.createdAt,
       },
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to fetch profile" },
+      { error: getErrorMessage(error, "Failed to fetch profile") },
       { status: 500 }
     );
   }
@@ -47,7 +48,7 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: "Customer not found" }, { status: 404 });
     }
 
-    const updates: any = {};
+    const updates: Record<string, unknown> = {};
 
     if (body.name && body.name.trim().length >= 2) {
       updates.name = body.name.trim();
@@ -94,6 +95,9 @@ export async function PUT(request: Request) {
     }
 
     const updated = await updateCustomerInStore(session.customerId, updates);
+    if (!updated) {
+      return NextResponse.json({ error: "Customer not found" }, { status: 404 });
+    }
 
     return NextResponse.json({
       success: true,
@@ -107,9 +111,9 @@ export async function PUT(request: Request) {
         addresses: updated.addresses || [],
       },
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to update profile" },
+      { error: getErrorMessage(error, "Failed to update profile") },
       { status: 500 }
     );
   }

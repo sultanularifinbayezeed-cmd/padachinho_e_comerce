@@ -1,16 +1,22 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import {
   getAllOrdersFromStore,
   getOrdersByCustomerFromStore,
   getOrderByTrackingToken,
-  getOrderByIdFromStore,
   createOrderInStore,
   getProductByIdFromStore,
   updateProductInStore,
   logAuditEvent,
 } from "@/lib/data-store";
+import type { StoreOrder } from "@/lib/data-store";
 import { getCustomerSession, getAdminSession, generateSecureToken } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+
+interface VariantStock {
+  size?: string;
+  stock?: number;
+}
 
 export async function GET(request: Request) {
   try {
@@ -48,10 +54,10 @@ export async function GET(request: Request) {
       { error: "Authentication or valid tracking credentials required." },
       { status: 401 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("GET /api/orders error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to fetch orders" },
+      { error: getErrorMessage(error, "Failed to fetch orders") },
       { status: 500 }
     );
   }
@@ -125,7 +131,7 @@ export async function POST(request: Request) {
     }
 
     let calculatedSubtotal = 0;
-    const validatedItems = [];
+    const validatedItems: StoreOrder["items"] = [];
 
     for (const item of rawItems) {
       const dbProduct = await getProductByIdFromStore(item.id);
@@ -148,28 +154,28 @@ export async function POST(request: Request) {
       calculatedSubtotal += serverPrice * qty;
 
       validatedItems.push({
-        id: dbProduct.id,
+        id: String(dbProduct.id || ""),
         name: dbProduct.name,
         price: serverPrice, // Immutable snapshot
         originalPrice: dbProduct.originalPrice || serverPrice,
-        size: item.size || "40",
-        color: item.color || dbProduct.colors?.[0]?.name || "Standard",
+        size: String(item.size || "40"),
+        color: String(item.color || dbProduct.colors?.[0]?.name || "Standard"),
         quantity: qty,
-        image: dbProduct.image,
+        image: String(dbProduct.image || ""),
         sku: dbProduct.sku,
       });
 
       // Deduct stock per variant
       const currentStock = dbProduct.totalStock || 100;
       const newTotalStock = Math.max(0, currentStock - qty);
-      const updatedVariantStock = (dbProduct.variantStock || []).map((v: any) => {
+      const updatedVariantStock = (dbProduct.variantStock || []).map((v: VariantStock) => {
         if (v.size === item.size) {
           return { ...v, stock: Math.max(0, (v.stock || 20) - qty) };
         }
         return v;
       });
 
-      await updateProductInStore(dbProduct.id, {
+      await updateProductInStore(String(dbProduct.id || ""), {
         totalStock: newTotalStock,
         variantStock: updatedVariantStock,
         inStock: newTotalStock > 0,
@@ -280,10 +286,10 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("POST /api/orders error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to process order" },
+      { error: getErrorMessage(error, "Failed to process order") },
       { status: 500 }
     );
   }

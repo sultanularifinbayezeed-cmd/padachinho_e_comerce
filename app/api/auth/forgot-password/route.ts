@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { getCustomerByEmailFromStore, updateCustomerInStore } from "@/lib/data-store";
 import { generateSecureToken, hashToken } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
       const hashed = hashToken(rawToken);
       const expires = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
 
-      await updateCustomerInStore(customer._id || customer.id, {
+      await updateCustomerInStore(String(customer._id || customer.id || ""), {
         resetPasswordToken: hashed,
         resetPasswordExpires: expires,
       });
@@ -42,9 +43,9 @@ export async function POST(request: Request) {
       message:
         "If an account with that email exists, password reset instructions have been dispatched.",
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to process password reset request" },
+      { error: getErrorMessage(error, "Failed to process password reset request") },
       { status: 500 }
     );
   }

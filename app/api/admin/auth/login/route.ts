@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { cookies } from "next/headers";
 import {
   getAdminByEmailFromStore,
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
     }
 
     const token = createAdminToken({
-      id: admin._id || admin.id,
+      id: String(admin._id || admin.id || ""),
       email: admin.email,
       name: admin.name,
       role: admin.role,
@@ -68,10 +69,10 @@ export async function POST(request: Request) {
     });
 
     await logAuditEvent(
-      { id: admin._id || admin.id, email: admin.email, role: admin.role },
+      { id: String(admin._id || admin.id || ""), email: admin.email, role: admin.role },
       "ADMIN_LOGIN_SUCCESS",
       "Auth",
-      admin._id || admin.id,
+      String(admin._id || admin.id || ""),
       { role: admin.role },
       clientIp
     );
@@ -80,16 +81,16 @@ export async function POST(request: Request) {
       success: true,
       message: "Administrator authenticated successfully.",
       admin: {
-        id: admin._id || admin.id,
+        id: String(admin._id || admin.id || ""),
         name: admin.name,
         email: admin.email,
         role: admin.role,
       },
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Admin login error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to authenticate administrator" },
+      { error: getErrorMessage(error, "Failed to authenticate administrator") },
       { status: 500 }
     );
   }

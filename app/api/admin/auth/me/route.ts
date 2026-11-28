@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { getAdminSession } from "@/lib/auth";
 import { getAdminByIdFromStore } from "@/lib/data-store";
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
     const session = await getAdminSession();
     if (!session) {
@@ -23,9 +24,9 @@ export async function GET(request: Request) {
         role: admin.role,
       },
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to fetch admin session" },
+      { error: getErrorMessage(error, "Failed to fetch admin session") },
       { status: 500 }
     );
   }

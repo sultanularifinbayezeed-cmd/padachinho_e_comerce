@@ -1,9 +1,29 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import {
   getAllCustomersFromStore,
   getAllOrdersFromStore,
 } from "@/lib/data-store";
 import { getAdminSession, hasAdminPermission } from "@/lib/auth";
+
+interface OrderRecord {
+  status?: string;
+  financials?: { finalTotal?: number };
+  customer?: {
+    email?: string;
+    phone?: string;
+    address?: string;
+    district?: string;
+    division?: string;
+  };
+}
+
+interface SavedAddress {
+  isDefault?: boolean;
+  address?: string;
+  district?: string;
+  division?: string;
+}
 
 export async function GET(request: Request) {
   try {
@@ -22,8 +42,8 @@ export async function GET(request: Request) {
     ]);
 
     // Build order map per customer email & phone
-    const ordersByEmail: Record<string, any[]> = {};
-    const ordersByPhone: Record<string, any[]> = {};
+    const ordersByEmail: Record<string, OrderRecord[]> = {};
+    const ordersByPhone: Record<string, OrderRecord[]> = {};
 
     rawOrders.forEach((o) => {
       const email = (o.customer?.email || "").toLowerCase().trim();
@@ -49,7 +69,7 @@ export async function GET(request: Request) {
         .reduce((sum, o) => sum + (o.financials?.finalTotal || 0), 0);
 
       // Best address from saved addresses or latest order
-      const defaultAddr = cust.addresses?.find((a: any) => a.isDefault) || cust.addresses?.[0];
+      const defaultAddr = cust.addresses?.find((a: SavedAddress) => a.isDefault) || cust.addresses?.[0];
       const latestOrder = matchedOrders[0];
 
       const deliveryAddress =
@@ -109,10 +129,10 @@ export async function GET(request: Request) {
       count: filtered.length,
       customers: filtered,
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("GET /api/admin/customers error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to fetch customers" },
+      { error: getErrorMessage(error, "Failed to fetch customers") },
       { status: 500 }
     );
   }

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import {
   getOrderByIdFromStore,
   updateOrderInStore,
@@ -6,11 +7,16 @@ import {
   updateProductInStore,
   logAuditEvent,
 } from "@/lib/data-store";
-import { getCustomerSession, getAdminSession, hasAdminPermission } from "@/lib/auth";
+import { getCustomerSession, getAdminSession } from "@/lib/auth";
 import { getClientIp } from "@/lib/rate-limit";
 
 interface RouteParams {
   params: Promise<{ id: string }>;
+}
+
+interface VariantStock {
+  size?: string;
+  stock?: number;
 }
 
 export async function GET(request: Request, { params }: RouteParams) {
@@ -36,9 +42,9 @@ export async function GET(request: Request, { params }: RouteParams) {
     }
 
     return NextResponse.json({ success: true, order });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to fetch order" },
+      { error: getErrorMessage(error, "Failed to fetch order") },
       { status: 500 }
     );
   }
@@ -98,10 +104,10 @@ export async function PATCH(request: Request, { params }: RouteParams) {
         const prod = await getProductByIdFromStore(item.id);
         if (prod) {
           const newTotal = (prod.totalStock || 0) + item.quantity;
-          const updatedVariants = (prod.variantStock || []).map((v: any) =>
+          const updatedVariants = (prod.variantStock || []).map((v: VariantStock) =>
             v.size === item.size ? { ...v, stock: (v.stock || 0) + item.quantity } : v
           );
-          await updateProductInStore(prod.id, {
+          await updateProductInStore(String(prod.id || ""), {
             totalStock: newTotal,
             variantStock: updatedVariants,
             inStock: true,
@@ -209,7 +215,7 @@ export async function PATCH(request: Request, { params }: RouteParams) {
       return NextResponse.json({ error: "Admin credentials required." }, { status: 401 });
     }
 
-    const updates: any = {};
+    const updates: Record<string, unknown> = {};
 
     // Status transition
     if (body.status && body.status !== order.status) {
@@ -247,10 +253,10 @@ export async function PATCH(request: Request, { params }: RouteParams) {
           const prod = await getProductByIdFromStore(item.id);
           if (prod) {
             const newTotal = (prod.totalStock || 0) + item.quantity;
-            const updatedVariants = (prod.variantStock || []).map((v: any) =>
+            const updatedVariants = (prod.variantStock || []).map((v: VariantStock) =>
               v.size === item.size ? { ...v, stock: (v.stock || 0) + item.quantity } : v
             );
-            await updateProductInStore(prod.id, {
+            await updateProductInStore(String(prod.id || ""), {
               totalStock: newTotal,
               variantStock: updatedVariants,
               inStock: true,
@@ -309,9 +315,9 @@ export async function PATCH(request: Request, { params }: RouteParams) {
       order: updated,
       message: `Order #${id} updated successfully.`,
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to update order" },
+      { error: getErrorMessage(error, "Failed to update order") },
       { status: 500 }
     );
   }

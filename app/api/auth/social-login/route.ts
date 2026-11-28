@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { cookies } from "next/headers";
 import {
   getCustomerByEmailFromStore,
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
 
     if (customer) {
       // Existing customer login
-      const updates: any = {
+      const updates: Record<string, string> = {
         lastLoginAt: new Date().toISOString(),
       };
       if (!customer.authProvider || customer.authProvider === "local") {
@@ -67,7 +68,7 @@ export async function POST(request: Request) {
         updates.phone = phone.trim();
       }
 
-      await updateCustomerInStore(customer._id || customer.id, updates);
+      await updateCustomerInStore(String(customer._id || customer.id || ""), updates);
       customer = { ...customer, ...updates };
     } else {
       // Register new social customer
@@ -93,7 +94,7 @@ export async function POST(request: Request) {
 
     // Generate authenticated customer JWT session token
     const token = createCustomerToken({
-      id: customer._id || customer.id,
+      id: String(customer._id || customer.id || ""),
       email: customer.email,
       name: customer.name,
       phone: customer.phone || "",
@@ -124,10 +125,10 @@ export async function POST(request: Request) {
         avatar: customer.avatar || "",
       },
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Social login exception:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to complete social login" },
+      { error: getErrorMessage(error, "Failed to complete social login") },
       { status: 500 }
     );
   }

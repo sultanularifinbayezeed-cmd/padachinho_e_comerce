@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { getCustomerSession } from "@/lib/auth";
 import { getCustomerByIdFromStore, updateCustomerInStore } from "@/lib/data-store";
 import { generateSecureToken } from "@/lib/auth";
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
 
     let updatedAddresses = [...currentAddresses];
     if (newAddress.isDefault) {
-      updatedAddresses = updatedAddresses.map((a: any) => ({ ...a, isDefault: false }));
+      updatedAddresses = updatedAddresses.map((a) => ({ ...a, isDefault: false }));
     }
     updatedAddresses.push(newAddress);
 
@@ -55,8 +56,8 @@ export async function POST(request: Request) {
       addresses: updatedAddresses,
       address: newAddress,
     }, { status: 201 });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to save address" }, { status: 500 });
+  } catch (error) {
+    return NextResponse.json({ error: getErrorMessage(error, "Failed to save address") }, { status: 500 });
   }
 }
 
@@ -79,7 +80,7 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: "Customer not found" }, { status: 404 });
     }
 
-    const filtered = (customer.addresses || []).filter((a: any) => a.id !== addressId);
+    const filtered = (customer.addresses || []).filter((a) => a.id !== addressId);
     await updateCustomerInStore(session.customerId, { addresses: filtered });
 
     return NextResponse.json({
@@ -87,7 +88,7 @@ export async function DELETE(request: Request) {
       message: "Address removed.",
       addresses: filtered,
     });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || "Failed to delete address" }, { status: 500 });
+  } catch (error) {
+    return NextResponse.json({ error: getErrorMessage(error, "Failed to delete address") }, { status: 500 });
   }
 }

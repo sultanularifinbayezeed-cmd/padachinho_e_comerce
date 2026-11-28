@@ -1,10 +1,15 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { connectToDatabase } from "@/lib/mongodb";
 import { CustomerModel } from "@/models/Customer";
 import { hashPassword, hashToken } from "@/lib/auth";
-import { updateCustomerInStore } from "@/lib/data-store";
 import fs from "fs";
 import path from "path";
+
+interface StoredCustomer {
+  resetPasswordToken: string;
+  resetPasswordExpires: string | number | Date;
+}
 
 export async function POST(request: Request) {
   try {
@@ -65,7 +70,7 @@ export async function POST(request: Request) {
     if (fs.existsSync(filePath)) {
       const customers = JSON.parse(fs.readFileSync(filePath, "utf8"));
       const target = customers.find(
-        (c: any) =>
+        (c: StoredCustomer) =>
           c.resetPasswordToken === hashedToken &&
           new Date(c.resetPasswordExpires) > now
       );
@@ -92,9 +97,9 @@ export async function POST(request: Request) {
       { error: "Password reset token is invalid or has expired." },
       { status: 400 }
     );
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to reset password" },
+      { error: getErrorMessage(error, "Failed to reset password") },
       { status: 500 }
     );
   }

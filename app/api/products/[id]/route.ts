@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import {
   getProductByIdFromStore,
   updateProductInStore,
@@ -28,9 +29,9 @@ export async function GET(request: Request, { params }: RouteParams) {
       success: true,
       product,
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to fetch product" },
+      { error: getErrorMessage(error, "Failed to fetch product") },
       { status: 500 }
     );
   }
@@ -80,9 +81,9 @@ export async function PUT(request: Request, { params }: RouteParams) {
       product: updated,
       message: `Product "${id}" updated successfully.`,
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to update product" },
+      { error: getErrorMessage(error, "Failed to update product") },
       { status: 500 }
     );
   }
@@ -122,9 +123,9 @@ export async function PATCH(request: Request, { params }: RouteParams) {
       product: updated,
       message: `Product status changed to "${status}".`,
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to change product status" },
+      { error: getErrorMessage(error, "Failed to change product status") },
       { status: 500 }
     );
   }
@@ -157,9 +158,9 @@ export async function DELETE(request: Request, { params }: RouteParams) {
       success: true,
       message: `Product "${id}" was deleted successfully.`,
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to delete product" },
+      { error: getErrorMessage(error, "Failed to delete product") },
       { status: 500 }
     );
   }

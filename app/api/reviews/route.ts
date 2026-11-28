@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import {
   getReviewsFromStore,
   getAllReviewsAdminFromStore,
@@ -6,11 +7,13 @@ import {
   updateReviewStatusInStore,
   getOrdersByCustomerFromStore,
   updateProductInStore,
-  getProductByIdFromStore,
-  logAuditEvent,
 } from "@/lib/data-store";
 import { getCustomerSession, getAdminSession, hasAdminPermission } from "@/lib/auth";
-import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { checkRateLimit } from "@/lib/rate-limit";
+
+interface OrderItem {
+  id?: string;
+}
 
 
 export async function GET(request: Request) {
@@ -40,9 +43,9 @@ export async function GET(request: Request) {
       averageRating: avgRating,
       reviews,
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to fetch reviews" },
+      { error: getErrorMessage(error, "Failed to fetch reviews") },
       { status: 500 }
     );
   }
@@ -58,7 +61,6 @@ export async function POST(request: Request) {
       );
     }
 
-    const clientIp = getClientIp(request);
     const rateCheck = checkRateLimit(`review:${customer.customerId}`, 5, 60 * 1000);
     if (!rateCheck.allowed) {
       return NextResponse.json(
@@ -94,7 +96,7 @@ export async function POST(request: Request) {
     const hasPurchased = customerOrders.some(
       (o) =>
         (o.status === "Delivered" || o.status === "Shipped" || o.status === "Confirmed") &&
-        o.items?.some((i: any) => String(i.id) === String(productId))
+        o.items?.some((i: OrderItem) => String(i.id) === String(productId))
     );
 
     // Sanitized display name (e.g. "Tanvir A.") to protect customer privacy
@@ -137,10 +139,10 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("POST /api/reviews error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to submit review" },
+      { error: getErrorMessage(error, "Failed to submit review") },
       { status: 500 }
     );
   }
@@ -160,9 +162,9 @@ export async function PATCH(request: Request) {
 
     const updated = await updateReviewStatusInStore(reviewId, status);
     return NextResponse.json({ success: true, review: updated });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || "Failed to update review" },
+      { error: getErrorMessage(error, "Failed to update review") },
       { status: 500 }
     );
   }

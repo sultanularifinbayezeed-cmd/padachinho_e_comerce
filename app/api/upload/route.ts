@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { v2 as cloudinary } from "cloudinary";
 import path from "path";
 import fs from "fs";
@@ -21,6 +22,10 @@ if (
 
 const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+interface UploadResult {
+  secure_url: string;
+}
 
 export async function POST(request: Request) {
   try {
@@ -87,7 +92,7 @@ export async function POST(request: Request) {
 
       if (isCloudinaryConfigured) {
         // Upload to Cloudinary
-        const uploadResult = await new Promise<any>((resolve, reject) => {
+        const uploadResult = await new Promise<UploadResult>((resolve, reject) => {
           const uploadStream = cloudinary.uploader.upload_stream(
             {
               folder: "padachinho/products",
@@ -96,7 +101,7 @@ export async function POST(request: Request) {
             },
             (error, result) => {
               if (error) reject(error);
-              else resolve(result);
+              else resolve(result as UploadResult);
             }
           );
           uploadStream.end(buffer);
@@ -126,10 +131,10 @@ export async function POST(request: Request) {
       provider: isCloudinaryConfigured ? "cloudinary" : "local_storage",
       message: `Successfully uploaded ${uploadedUrls.length} image(s).`,
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Image upload exception:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to process image upload" },
+      { error: getErrorMessage(error, "Failed to process image upload") },
       { status: 500 }
     );
   }

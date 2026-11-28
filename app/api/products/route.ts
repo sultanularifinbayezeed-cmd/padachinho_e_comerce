@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import {
   getAllProductsFromStore,
   createProductInStore,
@@ -6,6 +7,14 @@ import {
 } from "@/lib/data-store";
 import { getAdminSession, hasAdminPermission } from "@/lib/auth";
 import { getClientIp } from "@/lib/rate-limit";
+
+interface ProductColor {
+  name: string;
+}
+
+interface VariantStock {
+  stock?: string | number;
+}
 
 export async function GET(request: Request) {
   try {
@@ -30,7 +39,7 @@ export async function GET(request: Request) {
           p.name.toLowerCase().includes(term) ||
           p.description.toLowerCase().includes(term) ||
           p.category.toLowerCase().includes(term) ||
-          p.colors?.some((c: any) => c.name.toLowerCase().includes(term))
+          p.colors?.some((c: ProductColor) => c.name.toLowerCase().includes(term))
       );
     }
 
@@ -47,10 +56,10 @@ export async function GET(request: Request) {
       count: products.length,
       products,
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("GET /api/products error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to fetch products" },
+      { error: getErrorMessage(error, "Failed to fetch products") },
       { status: 500 }
     );
   }
@@ -116,7 +125,7 @@ export async function POST(request: Request) {
       }));
 
     const totalStock = variantStock.reduce(
-      (sum: number, v: any) => sum + (Number(v.stock) || 0),
+      (sum: number, v: VariantStock) => sum + (Number(v.stock) || 0),
       0
     );
 
@@ -180,10 +189,10 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("POST /api/products error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to create product" },
+      { error: getErrorMessage(error, "Failed to create product") },
       { status: 500 }
     );
   }

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { connectToDatabase } from "@/lib/mongodb";
 import { ProductModel } from "@/models/Product";
 import { PRODUCTS } from "@/app/data/products";
@@ -48,10 +49,10 @@ export async function POST() {
       message: `Successfully migrated and synchronized ${upsertedCount} Padachinho footwear products to MongoDB!`,
       count: upsertedCount,
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Seeding error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to seed catalog" },
+      { error: getErrorMessage(error, "Failed to seed catalog") },
       { status: 500 }
     );
   }

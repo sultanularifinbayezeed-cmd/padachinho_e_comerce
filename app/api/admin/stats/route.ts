@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import {
   getAllProductsFromStore,
   getAllOrdersFromStore,
@@ -6,7 +7,7 @@ import {
 } from "@/lib/data-store";
 import { getAdminSession } from "@/lib/auth";
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
     const admin = await getAdminSession();
     if (!admin) {
@@ -60,10 +61,10 @@ export async function GET(request: Request) {
       recentOrders: orders.slice(0, 10),
       recentAuditLogs: auditLogs.slice(0, 10),
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("GET /api/admin/stats error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to load dashboard statistics" },
+      { error: getErrorMessage(error, "Failed to load dashboard statistics") },
       { status: 500 }
     );
   }

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getErrorMessage } from "@/lib/api-error";
 import { cookies } from "next/headers";
 import { getCustomerByEmailFromStore } from "@/lib/data-store";
 import { comparePassword, createCustomerToken, CUSTOMER_COOKIE_NAME } from "@/lib/auth";
@@ -42,10 +43,10 @@ export async function POST(request: Request) {
     }
 
     const token = createCustomerToken({
-      id: customer._id || customer.id,
+      id: String(customer._id || customer.id || ""),
       email: customer.email,
       name: customer.name,
-      phone: customer.phone,
+      phone: String(customer.phone || ""),
     });
 
     const cookieStore = await cookies();
@@ -69,10 +70,10 @@ export async function POST(request: Request) {
         addresses: customer.addresses || [],
       },
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Login error:", error);
     return NextResponse.json(
-      { error: error.message || "Failed to log in" },
+      { error: getErrorMessage(error, "Failed to log in") },
       { status: 500 }
     );
   }
