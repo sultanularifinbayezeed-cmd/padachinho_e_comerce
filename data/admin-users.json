@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Master Administrator",
+    "email": "admin@padachinho.com",
+    "passwordHash": "$2b$10$V238fboLJL8hJBa.xfyP6e5L4tYrISm7DRSkOOahhPdnVrG7Uo6CG",
+    "role": "super_admin",
+    "isActive": true,
+    "createdAt": "2026-10-15T16:55:36.153Z",
+    "_id": "admin_super_01"
+  }
+]

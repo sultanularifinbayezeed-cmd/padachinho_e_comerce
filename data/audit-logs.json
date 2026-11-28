@@ -1,0 +1,325 @@
+[
+  {
+    "actor": {
+      "id": "guest",
+      "email": "sultanularifinbayezeed@gmail.com",
+      "role": "guest"
+    },
+    "action": "ORDER_PLACED",
+    "entity": "Order",
+    "entityId": "PDC-848235-171",
+    "details": {
+      "total": 3250,
+      "itemsCount": 2
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T07:24:08.239Z"
+  },
+  {
+    "actor": {
+      "id": "guest",
+      "email": "Not provided",
+      "role": "guest"
+    },
+    "action": "ORDER_PLACED",
+    "entity": "Order",
+    "entityId": "PDC-693737-409",
+    "details": {
+      "total": 1660,
+      "itemsCount": 1
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T07:21:33.745Z"
+  },
+  {
+    "actor": {
+      "id": "guest",
+      "email": "Not provided",
+      "role": "guest"
+    },
+    "action": "ORDER_PLACED",
+    "entity": "Order",
+    "entityId": "PDC-321714-393",
+    "details": {
+      "total": 1660,
+      "itemsCount": 1
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T07:15:21.719Z"
+  },
+  {
+    "actor": {
+      "id": "guest",
+      "email": "Not provided",
+      "role": "guest"
+    },
+    "action": "ORDER_PLACED",
+    "entity": "Order",
+    "entityId": "PDC-237672-300",
+    "details": {
+      "total": 1660,
+      "itemsCount": 1
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T07:13:57.681Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entity": "Auth",
+    "entityId": "admin_super_01",
+    "details": {
+      "role": "super_admin"
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T06:55:35.072Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entity": "Auth",
+    "entityId": "admin_super_01",
+    "details": {
+      "role": "super_admin"
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T06:47:37.216Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entity": "Auth",
+    "entityId": "admin_super_01",
+    "details": {
+      "role": "super_admin"
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T06:47:12.886Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "PRODUCT_UPDATE",
+    "entity": "Product",
+    "entityId": "PDC-88380",
+    "details": {
+      "name": "pankaz",
+      "slug": "pankaz",
+      "category": "High Tops",
+      "gender": "Unisex",
+      "price": 150,
+      "originalPrice": 1946,
+      "image": "/uploads/product_1792212583260_4e43d5b45f1653a6.jpg",
+      "images": [
+        "/shosewhitehigh.png",
+        "/uploads/product_1792212583260_4e43d5b45f1653a6.jpg"
+      ],
+      "colorName": "Stealth Black",
+      "colorHex": "#111111",
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "totalStock": 0,
+      "description": "Premium canvas footwear handcrafted with breathable weave and vulcanized sole.",
+      "features": [
+        "12oz heavy-duty canvas",
+        "Memory foam insole",
+        "Anti-skid vulcanized rubber"
+      ],
+      "material": "100% Breathable Cotton Canvas",
+      "soleType": "Vulcanized Anti-Skid Rubber",
+      "isBestSeller": false,
+      "isNewArrival": true,
+      "isFlashDeal": false,
+      "isFeatured": true,
+      "status": "active",
+      "colors": [
+        {
+          "name": "Stealth Black",
+          "hex": "#111111",
+          "image": "/uploads/product_1792212583260_4e43d5b45f1653a6.jpg"
+        }
+      ],
+      "discountPercent": 92
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T05:07:29.689Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entity": "Auth",
+    "entityId": "admin_super_01",
+    "details": {
+      "role": "super_admin"
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T05:06:52.624Z"
+  },
+  {
+    "actor": {
+      "id": "guest",
+      "email": "sultanularifinbayezeed@gmail.com",
+      "role": "guest"
+    },
+    "action": "ORDER_PLACED",
+    "entity": "Order",
+    "entityId": "PDC-463219-280",
+    "details": {
+      "total": 1660,
+      "itemsCount": 1
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T05:04:23.228Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "PRODUCT_CREATE",
+    "entity": "Product",
+    "entityId": "PDC-88380",
+    "details": {
+      "name": "pankaz",
+      "price": 150,
+      "sku": "PDC-HI-8379"
+    },
+    "ipAddress": "::ffff:127.0.0.1",
+    "createdAt": "2026-10-17T04:49:48.385Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entity": "Auth",
+    "entityId": "admin_super_01",
+    "details": {
+      "role": "super_admin"
+    },
+    "ipAddress": "::ffff:127.0.0.1",
+    "createdAt": "2026-10-17T04:48:33.924Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entity": "Auth",
+    "entityId": "admin_super_01",
+    "details": {
+      "role": "super_admin"
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T04:18:23.723Z"
+  },
+  {
+    "actor": {
+      "id": "guest",
+      "email": "01711223344",
+      "role": "guest"
+    },
+    "action": "ORDER_PLACED",
+    "entity": "Order",
+    "entityId": "PDC-660143-623",
+    "details": {
+      "total": 1660,
+      "itemsCount": 1
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T04:17:40.151Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entity": "Auth",
+    "entityId": "admin_super_01",
+    "details": {
+      "role": "super_admin"
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-17T04:16:41.502Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entity": "Auth",
+    "entityId": "admin_super_01",
+    "details": {
+      "role": "super_admin"
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-15T17:06:22.912Z"
+  },
+  {
+    "actor": {
+      "id": "cust_1792083432890",
+      "email": "sultanularifinbayezeed@gmail.com",
+      "role": "customer"
+    },
+    "action": "ORDER_PLACED",
+    "entity": "Order",
+    "entityId": "PDC-877531-651",
+    "details": {
+      "total": 1660,
+      "itemsCount": 1
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-15T17:04:37.535Z"
+  },
+  {
+    "actor": {
+      "id": "cust_1792083432890",
+      "email": "sultanularifinbayezeed@gmail.com",
+      "role": "customer"
+    },
+    "action": "ORDER_PLACED",
+    "entity": "Order",
+    "entityId": "PDC-698137-505",
+    "details": {
+      "total": 4600,
+      "itemsCount": 3
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-10-15T17:01:38.142Z"
+  }
+]

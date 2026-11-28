@@ -1,0 +1,61 @@
+[
+  {
+    "name": "Sultanul Arifin",
+    "email": "sultanularifinbayezeed@gmail.com",
+    "phone": "01875182356",
+    "passwordHash": "$2b$10$E.6Bv7oXYlWcvudUKAJzqetJZcs9mPltw2Lxuyw4Vjn9CGKDTpPqC",
+    "role": "customer",
+    "isEmailVerified": false,
+    "isPhoneVerified": false,
+    "wishlist": [],
+    "addresses": [],
+    "_id": "cust_1792083432890",
+    "createdAt": "2026-10-15T16:57:12.890Z",
+    "updatedAt": "2026-10-15T16:57:12.890Z"
+  },
+  {
+    "name": "Customer Test",
+    "email": "customertest1792210638686@example.com",
+    "phone": "01811223344",
+    "passwordHash": "$2b$10$D3Ae.8gg5/rk2qjnpDLm5eeV3f.yCKkyhUaEEmKeVUOO/2fSurWQy",
+    "role": "customer",
+    "isEmailVerified": false,
+    "isPhoneVerified": false,
+    "wishlist": [],
+    "addresses": [],
+    "_id": "cust_1792210639345",
+    "createdAt": "2026-10-17T04:17:19.345Z",
+    "updatedAt": "2026-10-17T04:17:19.346Z"
+  },
+  {
+    "name": "Reviewer Test",
+    "email": "reviewuser1792210678501@example.com",
+    "phone": "01911223344",
+    "passwordHash": "$2b$10$e8FwQYPpM/kHATUZPk.ZRupRD9yTS5RSkwt/jdOC5u.sI2vCc32/y",
+    "role": "customer",
+    "isEmailVerified": false,
+    "isPhoneVerified": false,
+    "wishlist": [],
+    "addresses": [],
+    "_id": "cust_1792210678767",
+    "createdAt": "2026-10-17T04:17:58.767Z",
+    "updatedAt": "2026-10-17T04:17:58.767Z"
+  },
+  {
+    "name": "Tanvir Hossain",
+    "email": "tanvir.test@gmail.com",
+    "phone": "",
+    "passwordHash": "$2b$10$Yftq9qiv1qzS0m9W1giVC.NhXrc4yNCeO43HC7XAT3TiuW5oJDwmG",
+    "role": "customer",
+    "authProvider": "google",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100",
+    "isEmailVerified": true,
+    "isPhoneVerified": false,
+    "lastLoginAt": "2026-10-17T06:47:44.204Z",
+    "wishlist": [],
+    "addresses": [],
+    "_id": "cust_1792219645111",
+    "createdAt": "2026-10-17T06:47:25.111Z",
+    "updatedAt": "2026-10-17T06:47:44.207Z"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "productId": "1",
+    "customerId": "cust_1792210678767",
+    "customerName": "Reviewer T.",
+    "rating": 5,
+    "comment": "Exceptional shoe quality! Highly recommended.",
+    "images": [],
+    "isVerifiedPurchase": false,
+    "status": "approved",
+    "_id": "rev_1792210678936",
+    "createdAt": "2026-10-17T04:17:58.936Z"
+  }
+]
