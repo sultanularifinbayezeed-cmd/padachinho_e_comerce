@@ -3,14 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  Sparkles,
-  X,
-  Footprints,
-  ArrowRight,
-  Gift,
-  CheckCircle2,
-} from "lucide-react";
+import { Sparkles, X, ArrowRight, Gift } from "lucide-react";
 import SocialLoginButtons from "./SocialLoginButtons";
 
 export default function AuthPromptNotification() {

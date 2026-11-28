@@ -1,6 +1,5 @@
 import React from "react";
-import Link from "next/link";
-import { ShieldCheck, Lock, Eye, FileText, ChevronRight } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 export default function PrivacyPolicyPage() {
   return (

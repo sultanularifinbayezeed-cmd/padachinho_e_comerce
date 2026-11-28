@@ -2,19 +2,28 @@
 
 import React, { useState, Suspense } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import {
-  Truck,
-  Search,
-  CheckCircle,
-  Clock,
-  Package,
-  AlertCircle,
-  MapPin,
-  ShieldCheck,
-  Footprints,
-} from "lucide-react";
+import { Search, AlertCircle } from "lucide-react";
+
+interface TrackedOrderItem {
+  name: string;
+  price: number;
+  size: string;
+  color?: string;
+  quantity: number;
+  image: string;
+}
+
+interface TrackedOrder {
+  orderId: string;
+  status: string;
+  createdAt: string;
+  financials?: { finalTotal: number };
+  payment?: { method: string };
+  delivery?: { courierName?: string; trackingNumber?: string };
+  customer?: { address: string; district: string; division: string };
+  items: TrackedOrderItem[];
+}
 
 function TrackOrderContent() {
   const searchParams = useSearchParams();
@@ -23,7 +32,7 @@ function TrackOrderContent() {
 
   const [orderId, setOrderId] = useState(initialOrderId);
   const [phoneOrToken, setPhoneOrToken] = useState(initialToken);
-  const [order, setOrder] = useState<any>(null);
+  const [order, setOrder] = useState<TrackedOrder | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -208,7 +217,7 @@ function TrackOrderContent() {
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               Purchased Footwear
             </p>
-            {order.items.map((item: any, i: number) => (
+            {order.items.map((item: TrackedOrderItem, i: number) => (
               <div key={i} className="flex items-center justify-between text-xs py-1">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-slate-50 p-1 relative border border-slate-200">

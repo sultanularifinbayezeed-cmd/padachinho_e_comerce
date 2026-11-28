@@ -8,25 +8,61 @@ import {
   User,
   ShoppingBag,
   MapPin,
-  Heart,
   LogOut,
-  Clock,
-  ShieldCheck,
-  RotateCcw,
   Plus,
   Trash2,
   CheckCircle,
   AlertCircle,
-  Footprints,
-  ArrowRight,
-  Eye,
 } from "lucide-react";
+
+interface AccountAddress {
+  id: string;
+  recipientName: string;
+  phone: string;
+  division: string;
+  district: string;
+  cityArea?: string;
+  address: string;
+  postalCode?: string;
+  isDefault: boolean;
+}
+
+interface AccountCustomer {
+  id?: string;
+  name: string;
+  email: string;
+  phone?: string;
+  addresses: AccountAddress[];
+}
+
+interface AccountOrderItem {
+  id?: string;
+  name: string;
+  price: number;
+  size: string;
+  color?: string;
+  quantity: number;
+  image: string;
+}
+
+interface AccountOrder {
+  orderId: string;
+  createdAt: string;
+  status: string;
+  customer: { address: string; district: string };
+  items: AccountOrderItem[];
+  delivery?: { courierName?: string };
+  financials?: { finalTotal: number };
+  payment?: { method: string };
+  exchangeRequest?: { requested?: boolean };
+  returnRequest?: { requested?: boolean };
+}
 
 export default function AccountPage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<"orders" | "addresses" | "profile">("orders");
-  const [customer, setCustomer] = useState<any>(null);
-  const [orders, setOrders] = useState<any[]>([]);
+  const [customer, setCustomer] = useState<AccountCustomer | null>(null);
+  const [orders, setOrders] = useState<AccountOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState<{ text: string; type: "success" | "error" } | null>(null);
 
@@ -64,7 +100,6 @@ export default function AccountPage() {
 
   const fetchAccountData = useCallback(async () => {
     try {
-      setLoading(true);
       const [meRes, ordersRes] = await Promise.all([
         fetch("/api/auth/me"),
         fetch("/api/orders"),
@@ -90,7 +125,9 @@ export default function AccountPage() {
   }, [router]);
 
   useEffect(() => {
-    fetchAccountData();
+    // Run the data fetch asynchronously so state updates happen in a promise
+    // callback rather than synchronously during the effect.
+    void Promise.resolve().then(fetchAccountData);
   }, [fetchAccountData]);
 
   // Logout
@@ -114,7 +151,7 @@ export default function AccountPage() {
       } else {
         showNotification("Shipping address saved.");
         setShowAddressModal(false);
-        setCustomer((prev: any) => ({ ...prev, addresses: data.addresses }));
+        setCustomer((prev) => ({ ...prev!, addresses: data.addresses }));
       }
     } catch {
       showNotification("Network error", "error");
@@ -130,7 +167,7 @@ export default function AccountPage() {
       const data = await res.json();
       if (res.ok) {
         showNotification("Address removed.");
-        setCustomer((prev: any) => ({ ...prev, addresses: data.addresses }));
+        setCustomer((prev) => ({ ...prev!, addresses: data.addresses }));
       }
     } catch {
       showNotification("Failed to delete address", "error");
@@ -168,7 +205,7 @@ export default function AccountPage() {
   const handleSubmitAction = async () => {
     if (!actionModal) return;
     try {
-      let body: any = {};
+      let body: Record<string, string> = {};
       if (actionModal.type === "cancel") {
         body = { action: "request_cancellation", reason: actionModal.reason };
       } else if (actionModal.type === "return") {
@@ -194,6 +231,7 @@ export default function AccountPage() {
       } else {
         showNotification(data.message || "Submitted successfully!");
         setActionModal(null);
+        setLoading(true);
         fetchAccountData();
       }
     } catch {
@@ -258,7 +296,7 @@ export default function AccountPage() {
 
         {/* Tab Strip */}
         <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
-          {[
+          {([
             { id: "orders", label: `My Orders (${orders.length})`, icon: ShoppingBag },
             {
               id: "addresses",
@@ -266,13 +304,13 @@ export default function AccountPage() {
               icon: MapPin,
             },
             { id: "profile", label: "Profile & Password", icon: User },
-          ].map((tab) => {
+          ] as const).map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
                   isActive
                     ? "bg-slate-900 text-white shadow-md"
@@ -395,7 +433,7 @@ export default function AccountPage() {
 
                   {/* Items snapshot */}
                   <div className="space-y-3">
-                    {ord.items.map((item: any, i: number) => (
+                    {ord.items.map((item: AccountOrderItem, i: number) => (
                       <div key={i} className="flex items-center justify-between text-xs">
                         <div className="flex items-center gap-3">
                           <div className="w-12 h-12 rounded-lg bg-slate-50 p-1 relative shrink-0 border border-slate-100">
@@ -465,7 +503,7 @@ export default function AccountPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {customer.addresses.map((addr: any) => (
+                {customer.addresses.map((addr: AccountAddress) => (
                   <div
                     key={addr.id}
                     className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm relative space-y-2"

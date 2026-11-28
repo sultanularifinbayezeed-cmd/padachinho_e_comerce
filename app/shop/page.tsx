@@ -44,12 +44,24 @@ function ShopContent() {
   const [priceRange, setPriceRange] = useState<string>("all");
   const [visibleCount, setVisibleCount] = useState<number>(50);
 
-  // Sync state when URL search parameters change (e.g. Navigating between Shop All and categories)
-  useEffect(() => {
+  // Sync state when the URL-driven filters change (e.g. navigating between
+  // "Shop All" and a category). Adjusting state during render is React's
+  // recommended alternative to mirroring props into state inside an effect.
+  const [prevUrlFilters, setPrevUrlFilters] = useState({
+    category: urlCategory,
+    q: urlQ,
+    filter: urlFilter,
+  });
+  if (
+    prevUrlFilters.category !== urlCategory ||
+    prevUrlFilters.q !== urlQ ||
+    prevUrlFilters.filter !== urlFilter
+  ) {
+    setPrevUrlFilters({ category: urlCategory, q: urlQ, filter: urlFilter });
     setCategory(urlCategory || "all");
     setSearchTerm(urlQ || "");
     setActiveFilter(urlFilter || "");
-  }, [urlCategory, urlQ, urlFilter]);
+  }
 
   // Dynamically derive all available categories
   const categories = useMemo(() => {

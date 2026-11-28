@@ -1,6 +1,5 @@
 import React from "react";
-import Link from "next/link";
-import { Phone, Mail, MapPin, Clock, MessageSquare, Footprints } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 
 export default function ContactPage() {
   return (

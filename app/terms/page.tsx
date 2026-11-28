@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { FileText, CheckCircle } from "lucide-react";
+import { FileText } from "lucide-react";
 
 export default function TermsPage() {
   return (

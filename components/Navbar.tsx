@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -18,15 +18,23 @@ import {
 } from "lucide-react";
 import { useCart } from "@/app/context/CartContext";
 
+// Client-only flag used to avoid a hydration mismatch for cart/wishlist counts
+// (which are restored from localStorage after mount). The server snapshot is
+// false so the first client render matches the server; the client snapshot is
+// true once hydration completes.
+const subscribeNoop = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { totalItems, wishlist } = useCart();
-  const [hasMounted, setHasMounted] = useState(false);
-
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
+  const hasMounted = useSyncExternalStore(
+    subscribeNoop,
+    getClientSnapshot,
+    getServerSnapshot
+  );
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");

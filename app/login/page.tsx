@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Footprints, Lock, Mail, ArrowRight, AlertCircle, CheckCircle } from "lucide-react";
+import { Footprints, Lock, Mail, AlertCircle } from "lucide-react";
 import SocialLoginButtons from "@/components/SocialLoginButtons";
 
 export default function LoginPage() {

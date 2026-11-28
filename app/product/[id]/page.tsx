@@ -28,6 +28,16 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+interface ProductReview {
+  id?: string;
+  customerName: string;
+  rating: number;
+  comment: string;
+  isVerifiedPurchase: boolean;
+  status?: string;
+  createdAt?: string;
+}
+
 function ProductDetailsContent({ productId }: { productId: string }) {
   const router = useRouter();
 
@@ -50,7 +60,7 @@ function ProductDetailsContent({ productId }: { productId: string }) {
   const [activeTab, setActiveTab] = useState<"details" | "specs" | "reviews">("details");
 
   // Reviews state
-  const [reviewsList, setReviewsList] = useState<any[]>([]);
+  const [reviewsList, setReviewsList] = useState<ProductReview[]>([]);
   const [newRating, setNewRating] = useState(5);
   const [newComment, setNewComment] = useState("");
   const [reviewSubmitting, setReviewSubmitting] = useState(false);

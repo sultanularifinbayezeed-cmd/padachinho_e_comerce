@@ -4,14 +4,7 @@ import React, { useEffect, useState, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import {
-  CheckCircle2,
-  Truck,
-  Phone,
-  Printer,
-  ArrowRight,
-  Info,
-} from "lucide-react";
+import { CheckCircle2, Truck, Phone, ArrowRight, Info } from "lucide-react";
 
 interface OrderData {
   orderId: string;

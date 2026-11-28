@@ -13,6 +13,13 @@ import {
 } from "lucide-react";
 import { useCart } from "@/app/context/CartContext";
 
+interface CustomerAddressOption {
+  isDefault?: boolean;
+  division?: string;
+  district?: string;
+  address?: string;
+}
+
 const BANGLADESH_DIVISIONS = [
   "Dhaka",
   "Chattogram",
@@ -74,7 +81,8 @@ export default function CheckoutPage() {
         if (data.authenticated && data.customer) {
           const cust = data.customer;
           const defaultAddr =
-            cust.addresses?.find((a: any) => a.isDefault) || cust.addresses?.[0];
+            cust.addresses?.find((a: CustomerAddressOption) => a.isDefault) ||
+            cust.addresses?.[0];
           setFormData((prev) => ({
             ...prev,
             fullName: cust.name || prev.fullName,

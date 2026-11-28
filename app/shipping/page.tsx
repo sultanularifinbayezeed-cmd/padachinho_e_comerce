@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Truck, MapPin, Clock, ShieldCheck } from "lucide-react";
+import { Truck } from "lucide-react";
 
 export default function ShippingPolicyPage() {
   return (

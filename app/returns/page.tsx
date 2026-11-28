@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { RotateCcw, CheckCircle, AlertTriangle, Phone } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 
 export default function ReturnsPolicyPage() {
   return (

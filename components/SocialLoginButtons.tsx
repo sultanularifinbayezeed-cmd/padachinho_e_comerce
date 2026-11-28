@@ -2,10 +2,19 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, X, Sparkles, User, AlertCircle } from "lucide-react";
+import { Check, X, AlertCircle } from "lucide-react";
+
+interface SocialCustomer {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  authProvider: string;
+  avatar: string;
+}
 
 interface SocialLoginButtonsProps {
-  onSuccess?: (user: any) => void;
+  onSuccess?: (user: SocialCustomer) => void;
   redirectTo?: string;
 }
 

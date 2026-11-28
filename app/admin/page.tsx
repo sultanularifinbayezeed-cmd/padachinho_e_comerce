@@ -11,11 +11,8 @@ import {
   ExternalLink,
   Trash2,
   CheckCircle,
-  Clock,
   Phone,
-  Tag,
   Footprints,
-  ShieldAlert,
   Edit3,
   Archive,
   RefreshCw,
@@ -24,13 +21,9 @@ import {
   LogOut,
   UserCheck,
   Search,
-  Filter,
   AlertTriangle,
-  RotateCcw,
   Star,
   FileText,
-  DollarSign,
-  Truck,
   Eye,
   Users,
   Mail,
@@ -118,9 +111,76 @@ interface OrderItem {
     trackingNumber?: string;
   };
   status: string;
-  returnRequest?: any;
-  exchangeRequest?: any;
-  cancellation?: any;
+  returnRequest?: ReturnRequestInfo;
+  exchangeRequest?: ExchangeRequestInfo;
+  cancellation?: CancellationInfo;
+}
+
+interface ReturnRequestInfo {
+  requested?: boolean;
+  reason?: string;
+}
+
+interface ExchangeRequestInfo {
+  requested?: boolean;
+  currentSize?: string;
+  requestedSize?: string;
+  reason?: string;
+}
+
+interface CancellationInfo {
+  requested?: boolean;
+  reason?: string;
+}
+
+interface DashboardStats {
+  totalProducts: number;
+  activeProductsCount: number;
+  lowStockCount: number;
+  totalOrders: number;
+  pendingCount: number;
+  confirmedCount: number;
+  shippedCount: number;
+  deliveredCount: number;
+  cancelledCount: number;
+  returnRequestedCount: number;
+  exchangeRequestedCount: number;
+  grossSales: number;
+  collectedRevenue: number;
+}
+
+interface AdminReview {
+  _id: string;
+  customerName: string;
+  rating: number;
+  comment: string;
+  isVerifiedPurchase?: boolean;
+  status: string;
+}
+
+interface AdminCustomer {
+  id?: string;
+  name: string;
+  email: string;
+  phone: string;
+  authProvider: string;
+  avatar?: string;
+  ordersCount: number;
+  totalSpent: number;
+  district?: string;
+  division?: string;
+  deliveryAddress?: string;
+  createdAt?: string;
+  lastLoginAt?: string;
+}
+
+interface AuditLogEntry {
+  action: string;
+  entity: string;
+  entityId: string;
+  actor?: { email?: string; role?: string };
+  ipAddress?: string;
+  createdAt: string;
 }
 
 export default function AdminPage() {
@@ -136,13 +196,12 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<
     "overview" | "products" | "add-product" | "orders" | "reviews" | "customers" | "audit"
   >("overview");
-  const [stats, setStats] = useState<any>(null);
+  const [stats, setStats] = useState<DashboardStats | null>(null);
   const [products, setProducts] = useState<ProductItem[]>([]);
   const [orders, setOrders] = useState<OrderItem[]>([]);
-  const [reviews, setReviews] = useState<any[]>([]);
-  const [customers, setCustomers] = useState<any[]>([]);
-  const [auditLogs, setAuditLogs] = useState<any[]>([]);
-  const [loadingData, setLoadingData] = useState(false);
+  const [reviews, setReviews] = useState<AdminReview[]>([]);
+  const [customers, setCustomers] = useState<AdminCustomer[]>([]);
+  const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>([]);
   const [toastMessage, setToastMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
 
   // Product edit modal / state
@@ -191,7 +250,6 @@ export default function AdminPage() {
   // Check current admin session on mount
   const checkSession = useCallback(async () => {
     try {
-      setAuthLoading(true);
       const res = await fetch("/api/admin/auth/me");
       const data = await res.json();
       if (data.authenticated && data.admin) {
@@ -207,14 +265,15 @@ export default function AdminPage() {
   }, []);
 
   useEffect(() => {
-    checkSession();
+    // Defer the async session check so state updates occur in a callback,
+    // not synchronously inside the effect.
+    void Promise.resolve().then(checkSession);
   }, [checkSession]);
 
   // Load dashboard data
   const loadDashboardData = useCallback(async () => {
     if (!adminUser) return;
     try {
-      setLoadingData(true);
       const [statsRes, prodRes, ordersRes, revRes, custRes] = await Promise.all([
         fetch("/api/admin/stats"),
         fetch("/api/products?includeArchived=true"),
@@ -247,14 +306,12 @@ export default function AdminPage() {
       }
     } catch (err) {
       console.error("Failed to load dashboard data:", err);
-    } finally {
-      setLoadingData(false);
     }
   }, [adminUser]);
 
   useEffect(() => {
     if (adminUser) {
-      loadDashboardData();
+      void Promise.resolve().then(loadDashboardData);
     }
   }, [adminUser, loadDashboardData]);
 
@@ -276,8 +333,10 @@ export default function AdminPage() {
         setAdminUser(data.admin);
         showToast("Authenticated as Administrator.", "success");
       }
-    } catch (err: any) {
-      setLoginError(err.message || "Failed to reach server.");
+    } catch (err) {
+      setLoginError(
+        (err instanceof Error ? err.message : "") || "Failed to reach server."
+      );
     } finally {
       setIsLoggingIn(false);
     }
@@ -325,8 +384,11 @@ export default function AdminPage() {
           "success"
         );
       }
-    } catch (err: any) {
-      showToast(err.message || "Upload network failure.", "error");
+    } catch (err) {
+      showToast(
+        (err instanceof Error ? err.message : "") || "Upload network failure.",
+        "error"
+      );
     } finally {
       setUploadingImage(false);
     }
@@ -396,8 +458,11 @@ export default function AdminPage() {
         setActiveTab("products");
         setEditingProductId(null);
       }
-    } catch (err: any) {
-      showToast(err.message || "Failed to save product.", "error");
+    } catch (err) {
+      showToast(
+        (err instanceof Error ? err.message : "") || "Failed to save product.",
+        "error"
+      );
     }
   };
 
@@ -549,8 +614,8 @@ export default function AdminPage() {
       } else {
         showToast(data.error || "Seeding failed.", "error");
       }
-    } catch (err: any) {
-      showToast(err.message, "error");
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Seeding failed.", "error");
     }
   };
 
@@ -820,7 +885,7 @@ export default function AdminPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-8">
         {/* Tab Navigation Strip */}
         <div className="flex items-center gap-2 overflow-x-auto border-b border-slate-800 pb-3">
-          {[
+          {([
             { id: "overview", label: "Dashboard Overview", icon: TrendingUp },
             { id: "products", label: `Catalog (${products.length})`, icon: Package },
             {
@@ -832,7 +897,7 @@ export default function AdminPage() {
             { id: "customers", label: `Customers (${customers.length})`, icon: Users },
             { id: "reviews", label: `Reviews (${reviews.length})`, icon: Star },
             { id: "audit", label: "Security & Audit", icon: FileText },
-          ].map((tab) => {
+          ] as const).map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
@@ -842,7 +907,7 @@ export default function AdminPage() {
                   if (tab.id !== "add-product" && editingProductId) {
                     setEditingProductId(null);
                   }
-                  setActiveTab(tab.id as any);
+                  setActiveTab(tab.id);
                 }}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap ${
                   isActive
@@ -1830,9 +1895,12 @@ export default function AdminPage() {
                       <div className="flex items-start gap-3.5 min-w-[240px]">
                         <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500/20 to-sky-500/20 border border-teal-500/30 flex items-center justify-center font-black text-teal-300 text-base shrink-0">
                           {c.avatar ? (
-                            <img
+                            <Image
                               src={c.avatar}
                               alt={c.name}
+                              width={44}
+                              height={44}
+                              unoptimized
                               className="w-full h-full object-cover rounded-2xl"
                               onError={(e) => {
                                 (e.currentTarget as HTMLElement).style.display = "none";
