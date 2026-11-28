@@ -7,7 +7,7 @@ const rateLimitStore = new Map<string, RateLimitEntry>();
 
 // Clean up expired entries every 5 minutes
 if (typeof setInterval !== "undefined") {
-  setInterval(() => {
+  const cleanupInterval = setInterval(() => {
     const now = Date.now();
     for (const [key, entry] of rateLimitStore.entries()) {
       if (now > entry.resetAt) {
@@ -15,6 +15,7 @@ if (typeof setInterval !== "undefined") {
       }
     }
   }, 5 * 60 * 1000);
+  cleanupInterval.unref?.();
 }
 
 /**
