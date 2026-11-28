@@ -49,7 +49,7 @@ export function hashToken(token: string): string {
 }
 
 // Sign payload with HMAC SHA256
-function signPayload(payload: any): string {
+function signPayload(payload: object): string {
   const jsonStr = JSON.stringify(payload);
   const base64Payload = Buffer.from(jsonStr).toString("base64url");
   const signature = crypto

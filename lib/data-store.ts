@@ -5,11 +5,209 @@ import { ProductModel, IProductDocument } from "@/models/Product";
 import { CustomerModel, ICustomerDocument } from "@/models/Customer";
 import { OrderModel, IOrderDocument } from "@/models/Order";
 import { ReviewModel, IReviewDocument } from "@/models/Review";
-import { CouponModel, ICouponDocument } from "@/models/Coupon";
-import { AdminUserModel, IAdminUserDocument } from "@/models/AdminUser";
-import { AuditLogModel } from "@/models/AuditLog";
-import { PRODUCTS, Product } from "@/app/data/products";
+import { AdminUserModel, IAdminUserDocument, AdminRole } from "@/models/AdminUser";
+import { AuditLogModel, IAuditLogDocument } from "@/models/AuditLog";
+import { PRODUCTS } from "@/app/data/products";
 import { hashPassword } from "@/lib/auth";
+
+/**
+ * Record shapes returned by this store. Records come from either Mongoose
+ * `.lean()` documents or the JSON files in `data/`, so dates may be either
+ * `Date` objects or ISO strings. Core fields mirror the Mongoose schemas;
+ * fields that the schemas make optional (or that only exist in legacy JSON)
+ * stay optional here.
+ */
+export type StoreProduct = {
+  _id?: unknown;
+  id?: string;
+  name: string;
+  slug: string;
+  category: string;
+  gender: string;
+  price: number;
+  originalPrice?: number;
+  discountPercent: number;
+  rating: number;
+  reviewCount: number;
+  image: string;
+  images: string[];
+  colors: Array<{ name: string; hex: string; image?: string }>;
+  sizes: string[];
+  variantStock?: Array<{ size: string; color: string; stock: number }>;
+  totalStock: number;
+  description: string;
+  features: string[];
+  inStock: boolean;
+  isFeatured?: boolean;
+  isNewArrival?: boolean;
+  isBestSeller?: boolean;
+  isFlashDeal?: boolean;
+  sku: string;
+  material: string;
+  soleType: string;
+  status: string;
+  colorName?: string;
+  colorHex?: string;
+  createdAt?: string | Date;
+  updatedAt?: string | Date;
+};
+
+export type StoreCustomerAddress = {
+  id: string;
+  recipientName: string;
+  phone: string;
+  division: string;
+  district: string;
+  cityArea?: string;
+  address: string;
+  postalCode?: string;
+  deliveryInstructions?: string;
+  isDefault: boolean;
+};
+
+export type StoreCustomer = {
+  _id?: unknown;
+  id?: string;
+  name: string;
+  email: string;
+  phone?: string;
+  passwordHash: string;
+  role: string;
+  authProvider?: string;
+  avatar?: string;
+  lastLoginAt?: string | Date;
+  isEmailVerified: boolean;
+  isPhoneVerified: boolean;
+  resetPasswordToken?: string | null;
+  resetPasswordExpires?: string | Date | null;
+  wishlist: string[];
+  addresses: StoreCustomerAddress[];
+  createdAt?: string | Date;
+  updatedAt?: string | Date;
+};
+
+export type StoreOrder = {
+  _id?: unknown;
+  orderId: string;
+  customerId?: string | null;
+  guestTrackingToken: string;
+  idempotencyKey?: string | null;
+  customer: {
+    name: string;
+    phone: string;
+    email?: string;
+    division: string;
+    district: string;
+    cityArea?: string;
+    address: string;
+    notes?: string;
+  };
+  items: Array<{
+    id: string;
+    name: string;
+    price: number;
+    originalPrice?: number;
+    size: string;
+    color?: string;
+    quantity: number;
+    image: string;
+    sku?: string;
+  }>;
+  financials: {
+    subtotal: number;
+    deliveryCharge: number;
+    discount: number;
+    coupon?: string | null;
+    finalTotal: number;
+  };
+  payment: {
+    method: string;
+    status: string;
+    transactionId?: string;
+  };
+  delivery: {
+    method: string;
+    estimatedDays: string;
+    courierName?: string;
+    trackingNumber?: string;
+  };
+  status: string;
+  cancellation?: {
+    requested?: boolean;
+    reason?: string;
+    requestedAt?: string | Date;
+    resolvedAt?: string | Date;
+    status?: string;
+    adminNote?: string;
+  };
+  returnRequest?: {
+    requested?: boolean;
+    reason?: string;
+    details?: string;
+    requestedAt?: string | Date;
+    resolvedAt?: string | Date;
+    status?: string;
+    adminNote?: string;
+  };
+  exchangeRequest?: {
+    requested?: boolean;
+    currentSize?: string;
+    requestedSize?: string;
+    reason?: string;
+    requestedAt?: string | Date;
+    resolvedAt?: string | Date;
+    status?: string;
+    adminNote?: string;
+  };
+  statusHistory: Array<{
+    status: string;
+    changedAt: string | Date;
+    changedBy: string;
+    note?: string;
+  }>;
+  createdAt?: string | Date;
+  updatedAt?: string | Date;
+};
+
+export type StoreAdminUser = {
+  _id?: unknown;
+  id?: string;
+  name: string;
+  email: string;
+  passwordHash: string;
+  role: AdminRole;
+  isActive: boolean;
+  lastLogin?: string | Date;
+  createdAt?: string | Date;
+  updatedAt?: string | Date;
+};
+
+export type StoreReview = {
+  _id?: unknown;
+  productId: string;
+  customerId: string;
+  customerName: string;
+  orderId?: string;
+  rating: number;
+  comment: string;
+  images: string[];
+  isVerifiedPurchase: boolean;
+  status: string;
+  adminNotes?: string;
+  createdAt?: string | Date;
+  updatedAt?: string | Date;
+};
+
+export type StoreAuditLog = {
+  _id?: unknown;
+  actor: { id: string; email: string; role: string };
+  action: string;
+  entity: "Product" | "Order" | "Customer" | "AdminUser" | "Review" | "Auth" | "System";
+  entityId?: string;
+  details?: Record<string, unknown>;
+  ipAddress?: string;
+  createdAt: string | Date;
+};
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
@@ -41,7 +239,7 @@ function writeJsonFile<T>(filename: string, data: T) {
 }
 
 // Initialize default products if empty
-function getInitialProducts(): any[] {
+function getInitialProducts(): StoreProduct[] {
   return PRODUCTS.map((p) => ({
     ...p,
     status: "active",
@@ -57,11 +255,11 @@ function getInitialProducts(): any[] {
 }
 
 // ================= PRODUCT OPERATIONS =================
-export async function getAllProductsFromStore(filterArchived = false): Promise<any[]> {
+export async function getAllProductsFromStore(filterArchived = false): Promise<StoreProduct[]> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
-      const query: any = filterArchived ? { status: "active" } : {};
+      const query = filterArchived ? { status: "active" as const } : {};
       const dbProducts = await ProductModel.find(query).sort({ createdAt: -1 }).lean();
       if (dbProducts && dbProducts.length > 0) {
         return dbProducts;
@@ -76,11 +274,11 @@ export async function getAllProductsFromStore(filterArchived = false): Promise<a
   }
 
   // Local fallback
-  const local = readJsonFile<any[]>("products.json", getInitialProducts());
+  const local = readJsonFile<StoreProduct[]>("products.json", getInitialProducts());
   return filterArchived ? local.filter((p) => p.status === "active") : local;
 }
 
-export async function getProductByIdFromStore(id: string): Promise<any | null> {
+export async function getProductByIdFromStore(id: string): Promise<StoreProduct | null> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
@@ -91,11 +289,11 @@ export async function getProductByIdFromStore(id: string): Promise<any | null> {
     console.error("MongoDB getProductById error:", err);
   }
 
-  const local = readJsonFile<any[]>("products.json", getInitialProducts());
+  const local = readJsonFile<StoreProduct[]>("products.json", getInitialProducts());
   return local.find((p) => String(p.id) === String(id) || p.slug === id) || null;
 }
 
-export async function createProductInStore(productData: any): Promise<any> {
+export async function createProductInStore(productData: StoreProduct): Promise<StoreProduct> {
   const newId = productData.id || `PDC-${Date.now().toString().slice(-5)}`;
   const slug =
     productData.slug ||
@@ -117,27 +315,32 @@ export async function createProductInStore(productData: any): Promise<any> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
-      const created = await ProductModel.create(fullProduct);
+      const created = await ProductModel.create(
+        fullProduct as unknown as Partial<IProductDocument>
+      );
       return created.toObject();
     }
   } catch (err) {
     console.error("MongoDB create product failed, saving to local store:", err);
   }
 
-  const local = readJsonFile<any[]>("products.json", getInitialProducts());
+  const local = readJsonFile<StoreProduct[]>("products.json", getInitialProducts());
   const updated = [fullProduct, ...local];
   writeJsonFile("products.json", updated);
   return fullProduct;
 }
 
-export async function updateProductInStore(id: string, updates: any): Promise<any | null> {
+export async function updateProductInStore(
+  id: string,
+  updates: Record<string, unknown>
+): Promise<StoreProduct | null> {
   const updatedAt = new Date().toISOString();
   try {
     const conn = await connectToDatabase();
     if (conn) {
       const updated = await ProductModel.findOneAndUpdate(
         { id },
-        { ...updates, updatedAt },
+        { ...updates, updatedAt } as unknown as Partial<IProductDocument>,
         { new: true }
       ).lean();
       if (updated) return updated;
@@ -146,7 +349,7 @@ export async function updateProductInStore(id: string, updates: any): Promise<an
     console.error("MongoDB update product failed, saving to local store:", err);
   }
 
-  const local = readJsonFile<any[]>("products.json", getInitialProducts());
+  const local = readJsonFile<StoreProduct[]>("products.json", getInitialProducts());
   const idx = local.findIndex((p) => String(p.id) === String(id));
   if (idx === -1) return null;
   local[idx] = { ...local[idx], ...updates, updatedAt };
@@ -165,14 +368,14 @@ export async function deleteProductFromStore(id: string): Promise<boolean> {
     console.error("MongoDB delete product failed, deleting from local store:", err);
   }
 
-  const local = readJsonFile<any[]>("products.json", getInitialProducts());
+  const local = readJsonFile<StoreProduct[]>("products.json", getInitialProducts());
   const filtered = local.filter((p) => String(p.id) !== String(id));
   writeJsonFile("products.json", filtered);
   return true;
 }
 
 // ================= ORDER OPERATIONS =================
-export async function getAllOrdersFromStore(): Promise<any[]> {
+export async function getAllOrdersFromStore(): Promise<StoreOrder[]> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
@@ -181,10 +384,10 @@ export async function getAllOrdersFromStore(): Promise<any[]> {
   } catch (err) {
     console.error("MongoDB get orders error:", err);
   }
-  return readJsonFile<any[]>("orders.json", []);
+  return readJsonFile<StoreOrder[]>("orders.json", []);
 }
 
-export async function getOrdersByCustomerFromStore(customerId: string): Promise<any[]> {
+export async function getOrdersByCustomerFromStore(customerId: string): Promise<StoreOrder[]> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
@@ -193,11 +396,14 @@ export async function getOrdersByCustomerFromStore(customerId: string): Promise<
   } catch (err) {
     console.error("MongoDB get customer orders error:", err);
   }
-  const orders = readJsonFile<any[]>("orders.json", []);
+  const orders = readJsonFile<StoreOrder[]>("orders.json", []);
   return orders.filter((o) => o.customerId === customerId);
 }
 
-export async function getOrderByTrackingToken(orderId: string, tokenOrPhone: string): Promise<any | null> {
+export async function getOrderByTrackingToken(
+  orderId: string,
+  tokenOrPhone: string
+): Promise<StoreOrder | null> {
   const normId = (orderId || "").trim().toUpperCase();
   const rawTarget = (tokenOrPhone || "").trim();
   const digitsTarget = rawTarget.replace(/\D/g, "").slice(-11);
@@ -217,7 +423,7 @@ export async function getOrderByTrackingToken(orderId: string, tokenOrPhone: str
   } catch (err) {
     console.error("MongoDB get guest order error:", err);
   }
-  const orders = readJsonFile<any[]>("orders.json", []);
+  const orders = readJsonFile<StoreOrder[]>("orders.json", []);
   return (
     orders.find((o) => {
       const matchId = (o.orderId || "").trim().toUpperCase() === normId;
@@ -230,7 +436,7 @@ export async function getOrderByTrackingToken(orderId: string, tokenOrPhone: str
   );
 }
 
-export async function getOrderByIdFromStore(orderId: string): Promise<any | null> {
+export async function getOrderByIdFromStore(orderId: string): Promise<StoreOrder | null> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
@@ -239,22 +445,22 @@ export async function getOrderByIdFromStore(orderId: string): Promise<any | null
   } catch (err) {
     console.error("MongoDB getOrderById error:", err);
   }
-  const orders = readJsonFile<any[]>("orders.json", []);
+  const orders = readJsonFile<StoreOrder[]>("orders.json", []);
   return orders.find((o) => o.orderId === orderId) || null;
 }
 
-export async function createOrderInStore(orderData: any): Promise<any> {
+export async function createOrderInStore(orderData: StoreOrder): Promise<StoreOrder> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
-      const order = await OrderModel.create(orderData);
+      const order = await OrderModel.create(orderData as unknown as Partial<IOrderDocument>);
       return order.toObject();
     }
   } catch (err) {
     console.error("MongoDB create order failed, saving locally:", err);
   }
 
-  const orders = readJsonFile<any[]>("orders.json", []);
+  const orders = readJsonFile<StoreOrder[]>("orders.json", []);
   // Check idempotency
   if (orderData.idempotencyKey) {
     const existing = orders.find((o) => o.idempotencyKey === orderData.idempotencyKey);
@@ -265,16 +471,23 @@ export async function createOrderInStore(orderData: any): Promise<any> {
   return orderData;
 }
 
-export async function updateOrderInStore(orderId: string, updates: any): Promise<any | null> {
+export async function updateOrderInStore(
+  orderId: string,
+  updates: Record<string, unknown>
+): Promise<StoreOrder | null> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
-      return await OrderModel.findOneAndUpdate({ orderId }, updates, { new: true }).lean();
+      return await OrderModel.findOneAndUpdate(
+        { orderId },
+        updates as unknown as Partial<IOrderDocument>,
+        { new: true }
+      ).lean();
     }
   } catch (err) {
     console.error("MongoDB update order error:", err);
   }
-  const orders = readJsonFile<any[]>("orders.json", []);
+  const orders = readJsonFile<StoreOrder[]>("orders.json", []);
   const idx = orders.findIndex((o) => o.orderId === orderId);
   if (idx === -1) return null;
   orders[idx] = { ...orders[idx], ...updates, updatedAt: new Date().toISOString() };
@@ -283,7 +496,7 @@ export async function updateOrderInStore(orderId: string, updates: any): Promise
 }
 
 // ================= CUSTOMER OPERATIONS =================
-export async function getAllCustomersFromStore(): Promise<any[]> {
+export async function getAllCustomersFromStore(): Promise<StoreCustomer[]> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
@@ -292,13 +505,13 @@ export async function getAllCustomersFromStore(): Promise<any[]> {
   } catch (err) {
     console.error("MongoDB get all customers error:", err);
   }
-  const customers = readJsonFile<any[]>("customers.json", []);
+  const customers = readJsonFile<StoreCustomer[]>("customers.json", []);
   return customers.sort(
     (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
   );
 }
 
-export async function getCustomerByEmailFromStore(email: string): Promise<any | null> {
+export async function getCustomerByEmailFromStore(email: string): Promise<StoreCustomer | null> {
   const normEmail = email.toLowerCase().trim();
   try {
     const conn = await connectToDatabase();
@@ -308,11 +521,11 @@ export async function getCustomerByEmailFromStore(email: string): Promise<any | 
   } catch (err) {
     console.error("MongoDB get customer error:", err);
   }
-  const customers = readJsonFile<any[]>("customers.json", []);
+  const customers = readJsonFile<StoreCustomer[]>("customers.json", []);
   return customers.find((c) => c.email.toLowerCase().trim() === normEmail) || null;
 }
 
-export async function getCustomerByIdFromStore(id: string): Promise<any | null> {
+export async function getCustomerByIdFromStore(id: string): Promise<StoreCustomer | null> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
@@ -321,22 +534,24 @@ export async function getCustomerByIdFromStore(id: string): Promise<any | null> 
   } catch (err) {
     console.error("MongoDB get customer by id error:", err);
   }
-  const customers = readJsonFile<any[]>("customers.json", []);
+  const customers = readJsonFile<StoreCustomer[]>("customers.json", []);
   return customers.find((c) => c._id === id || c.id === id) || null;
 }
 
-export async function createCustomerInStore(customerData: any): Promise<any> {
+export async function createCustomerInStore(customerData: StoreCustomer): Promise<StoreCustomer> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
-      const cust = await CustomerModel.create(customerData);
+      const cust = await CustomerModel.create(
+        customerData as unknown as Partial<ICustomerDocument>
+      );
       return cust.toObject();
     }
   } catch (err) {
     console.error("MongoDB create customer failed, saving locally:", err);
   }
 
-  const customers = readJsonFile<any[]>("customers.json", []);
+  const customers = readJsonFile<StoreCustomer[]>("customers.json", []);
   const newCust = {
     ...customerData,
     _id: `cust_${Date.now()}`,
@@ -348,17 +563,24 @@ export async function createCustomerInStore(customerData: any): Promise<any> {
   return newCust;
 }
 
-export async function updateCustomerInStore(id: string, updates: any): Promise<any | null> {
+export async function updateCustomerInStore(
+  id: string,
+  updates: Record<string, unknown>
+): Promise<StoreCustomer | null> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
-      return await CustomerModel.findByIdAndUpdate(id, updates, { new: true }).lean();
+      return await CustomerModel.findByIdAndUpdate(
+        id,
+        updates as unknown as Partial<ICustomerDocument>,
+        { new: true }
+      ).lean();
     }
   } catch (err) {
     console.error("MongoDB update customer error:", err);
   }
 
-  const customers = readJsonFile<any[]>("customers.json", []);
+  const customers = readJsonFile<StoreCustomer[]>("customers.json", []);
   const idx = customers.findIndex((c) => c._id === id || c.id === id);
   if (idx === -1) return null;
   customers[idx] = { ...customers[idx], ...updates, updatedAt: new Date().toISOString() };
@@ -367,7 +589,7 @@ export async function updateCustomerInStore(id: string, updates: any): Promise<a
 }
 
 // ================= ADMIN USER OPERATIONS =================
-export async function getAdminByEmailFromStore(email: string): Promise<any | null> {
+export async function getAdminByEmailFromStore(email: string): Promise<StoreAdminUser | null> {
   const normEmail = email.toLowerCase().trim();
   try {
     const conn = await connectToDatabase();
@@ -377,11 +599,11 @@ export async function getAdminByEmailFromStore(email: string): Promise<any | nul
   } catch (err) {
     console.error("MongoDB get admin error:", err);
   }
-  const admins = readJsonFile<any[]>("admin-users.json", []);
+  const admins = readJsonFile<StoreAdminUser[]>("admin-users.json", []);
   return admins.find((a) => a.email.toLowerCase().trim() === normEmail) || null;
 }
 
-export async function getAdminByIdFromStore(id: string): Promise<any | null> {
+export async function getAdminByIdFromStore(id: string): Promise<StoreAdminUser | null> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
@@ -390,11 +612,11 @@ export async function getAdminByIdFromStore(id: string): Promise<any | null> {
   } catch (err) {
     console.error("MongoDB get admin by id error:", err);
   }
-  const admins = readJsonFile<any[]>("admin-users.json", []);
+  const admins = readJsonFile<StoreAdminUser[]>("admin-users.json", []);
   return admins.find((a) => a._id === id || a.id === id) || null;
 }
 
-export async function ensureDefaultAdminUser(): Promise<any> {
+export async function ensureDefaultAdminUser(): Promise<StoreAdminUser> {
   const defaultEmail = process.env.INITIAL_ADMIN_EMAIL || "admin@padachinho.com";
   const defaultPass = process.env.INITIAL_ADMIN_PASSWORD || "Padachinho@Admin2026!";
   const hash = await hashPassword(defaultPass);
@@ -413,16 +635,18 @@ export async function ensureDefaultAdminUser(): Promise<any> {
     if (conn) {
       const exists = await AdminUserModel.findOne({ email: adminData.email });
       if (!exists) {
-        const created = await AdminUserModel.create(adminData as any);
-        return created ? (created as any).toObject() : adminData;
+        const created = await AdminUserModel.create(
+          adminData as unknown as Partial<IAdminUserDocument>
+        );
+        return created ? created.toObject() : adminData;
       }
-      return (exists as any).toObject();
+      return exists.toObject();
     }
   } catch (err) {
     console.error("MongoDB ensure admin failed:", err);
   }
 
-  const admins = readJsonFile<any[]>("admin-users.json", []);
+  const admins = readJsonFile<StoreAdminUser[]>("admin-users.json", []);
   const found = admins.find((a) => a.email === adminData.email);
   if (!found) {
     const localAdmin = { ...adminData, _id: "admin_super_01" };
@@ -434,21 +658,25 @@ export async function ensureDefaultAdminUser(): Promise<any> {
 }
 
 // ================= REVIEWS OPERATIONS =================
-export async function getReviewsFromStore(productId?: string): Promise<any[]> {
+export async function getReviewsFromStore(productId?: string): Promise<StoreReview[]> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
-      const query: any = productId ? { productId, status: "approved" } : { status: "approved" };
+      const query = productId
+        ? { productId, status: "approved" as const }
+        : { status: "approved" as const };
       return await ReviewModel.find(query).sort({ createdAt: -1 }).lean();
     }
   } catch (err) {
     console.error("MongoDB get reviews error:", err);
   }
-  const reviews = readJsonFile<any[]>("reviews.json", []);
-  return productId ? reviews.filter((r) => r.productId === productId && r.status === "approved") : reviews;
+  const reviews = readJsonFile<StoreReview[]>("reviews.json", []);
+  return productId
+    ? reviews.filter((r) => r.productId === productId && r.status === "approved")
+    : reviews;
 }
 
-export async function getAllReviewsAdminFromStore(): Promise<any[]> {
+export async function getAllReviewsAdminFromStore(): Promise<StoreReview[]> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
@@ -457,21 +685,21 @@ export async function getAllReviewsAdminFromStore(): Promise<any[]> {
   } catch (err) {
     console.error("MongoDB get all reviews error:", err);
   }
-  return readJsonFile<any[]>("reviews.json", []);
+  return readJsonFile<StoreReview[]>("reviews.json", []);
 }
 
-export async function createReviewInStore(reviewData: any): Promise<any> {
+export async function createReviewInStore(reviewData: StoreReview): Promise<StoreReview> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
-      const rev = await ReviewModel.create(reviewData);
+      const rev = await ReviewModel.create(reviewData as unknown as Partial<IReviewDocument>);
       return rev.toObject();
     }
   } catch (err) {
     console.error("MongoDB create review failed, saving locally:", err);
   }
 
-  const reviews = readJsonFile<any[]>("reviews.json", []);
+  const reviews = readJsonFile<StoreReview[]>("reviews.json", []);
   const newRev = {
     ...reviewData,
     _id: `rev_${Date.now()}`,
@@ -482,7 +710,10 @@ export async function createReviewInStore(reviewData: any): Promise<any> {
   return newRev;
 }
 
-export async function updateReviewStatusInStore(reviewId: string, status: string): Promise<any | null> {
+export async function updateReviewStatusInStore(
+  reviewId: string,
+  status: string
+): Promise<StoreReview | null> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
@@ -491,7 +722,7 @@ export async function updateReviewStatusInStore(reviewId: string, status: string
   } catch (err) {
     console.error("MongoDB update review error:", err);
   }
-  const reviews = readJsonFile<any[]>("reviews.json", []);
+  const reviews = readJsonFile<StoreReview[]>("reviews.json", []);
   const idx = reviews.findIndex((r) => r._id === reviewId);
   if (idx === -1) return null;
   reviews[idx].status = status;
@@ -505,10 +736,10 @@ export async function logAuditEvent(
   action: string,
   entity: "Product" | "Order" | "Customer" | "AdminUser" | "Review" | "Auth" | "System",
   entityId?: string,
-  details?: Record<string, any>,
+  details?: Record<string, unknown>,
   ipAddress?: string
 ) {
-  const logEntry = {
+  const logEntry: StoreAuditLog = {
     actor,
     action,
     entity,
@@ -521,20 +752,20 @@ export async function logAuditEvent(
   try {
     const conn = await connectToDatabase();
     if (conn) {
-      await AuditLogModel.create(logEntry);
+      await AuditLogModel.create(logEntry as unknown as Partial<IAuditLogDocument>);
       return;
     }
   } catch (err) {
     console.error("Audit log error:", err);
   }
 
-  const logs = readJsonFile<any[]>("audit-logs.json", []);
+  const logs = readJsonFile<StoreAuditLog[]>("audit-logs.json", []);
   logs.unshift(logEntry);
   if (logs.length > 500) logs.pop();
   writeJsonFile("audit-logs.json", logs);
 }
 
-export async function getAuditLogsFromStore(): Promise<any[]> {
+export async function getAuditLogsFromStore(): Promise<StoreAuditLog[]> {
   try {
     const conn = await connectToDatabase();
     if (conn) {
@@ -543,5 +774,5 @@ export async function getAuditLogsFromStore(): Promise<any[]> {
   } catch (err) {
     console.error("MongoDB get audit logs error:", err);
   }
-  return readJsonFile<any[]>("audit-logs.json", []);
+  return readJsonFile<StoreAuditLog[]>("audit-logs.json", []);
 }

@@ -1,18 +1,15 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI;
-
 interface MongooseCache {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose | null> | null;
 }
 
 declare global {
-  // eslint-disable-next-line no-var
   var mongooseCache: MongooseCache | undefined;
 }
 
-let cached: MongooseCache = global.mongooseCache || {
+const cached: MongooseCache = global.mongooseCache || {
   conn: null,
   promise: null,
 };
@@ -44,8 +41,11 @@ export async function connectToDatabase(): Promise<typeof mongoose | null> {
         console.log("Connected to MongoDB successfully!");
         return m;
       })
-      .catch((err) => {
-        console.error("MongoDB connection error:", err.message);
+      .catch((err: unknown) => {
+        console.error(
+          "MongoDB connection error:",
+          err instanceof Error ? err.message : String(err)
+        );
         cached.promise = null;
         return null;
       });
@@ -54,9 +54,12 @@ export async function connectToDatabase(): Promise<typeof mongoose | null> {
   try {
     cached.conn = await cached.promise;
     return cached.conn;
-  } catch (e: any) {
+  } catch (error) {
     cached.promise = null;
-    console.error("Database connection exception:", e.message);
+    console.error(
+      "Database connection exception:",
+      error instanceof Error ? error.message : String(error)
+    );
     return null;
   }
 }

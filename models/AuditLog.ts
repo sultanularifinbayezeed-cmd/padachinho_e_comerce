@@ -9,7 +9,7 @@ export interface IAuditLogDocument extends Document {
   action: string;
   entity: "Product" | "Order" | "Customer" | "AdminUser" | "Review" | "Auth" | "System";
   entityId?: string;
-  details?: Record<string, any>;
+  details?: Record<string, unknown>;
   ipAddress?: string;
   createdAt: Date;
 }
