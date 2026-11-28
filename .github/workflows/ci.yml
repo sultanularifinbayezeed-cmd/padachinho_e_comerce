@@ -1,0 +1,45 @@
+name: Padachinho CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop, "feature/**" ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    name: Run Unit & Integration Test Suites
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x]
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run ESLint Static Analysis
+        run: npm run lint
+
+      - name: Run Frontend Tests (Vitest)
+        run: npm run test:frontend
+
+      - name: Run Backend Tests (Jest)
+        run: npm run test:backend
+
+      - name: Verify Production Next.js Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_APP_URL: "http://localhost:3000"
+          SESSION_SECRET: "ci-test-secret-key-32-chars-long-minimum-bangladesh"
+          ADMIN_AUTH_SECRET: "ci-admin-test-secret-key-32-chars-long-min"

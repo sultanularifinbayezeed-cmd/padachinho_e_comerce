@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "npm run test:frontend && npm run test:backend",
     "test:frontend": "vitest run --config vitest.config.mts",
-    "test:backend": "jest --config jest.config.js"
+    "test:backend": "jest --config jest.config.js",
+    "test:coverage": "vitest run --coverage --config vitest.config.mts && jest --coverage --config jest.config.js",
+    "test:selenium": "node test/e2e/selenium-smoke.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -31,10 +33,13 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "chromedriver": "^158.0.1",
     "eslint": "^9",
     "eslint-config-next": "^16.4.6",
     "jest": "^30.5.2",
     "jsdom": "^31.0.1",
+    "selenium-webdriver": "^4.51.0",
     "tailwindcss": "^4",
     "ts-jest": "^29.4.15",
     "typescript": "^5",
