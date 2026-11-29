@@ -5,13 +5,13 @@
 
 ## 📋 Learning Log
 
-| Week / Date | Module / Task | Technical Decision / Tool Explored | Challenge Encountered | Resolution / Lesson Learned |
+| Day / Date | Module / Task | Technical Decision / Tool Explored | Challenge Encountered | Resolution / Lesson Learned |
 |---|---|---|---|---|
-| **Week 1–2** | Requirement Analysis & Catalog | Next.js App Router & Tailwind CSS | Schema design for footwear EU sizing & discounts | Separated variant stock (`sizes: []`) from base product info |
-| **Week 3–4** | Cart & Pricing Engine | React Context API & localStorage | State desynchronization on page refresh | Implemented client-side hydration check in `CartContext.tsx` |
-| **Week 5–6** | Order Tracking & Storage | Local JSON Fallback vs MongoDB Atlas | Managing persistent data when Atlas cluster is unreachable | Designed Repository pattern in `lib/data-store.ts` for zero downtime |
-| **Week 7–8** | Authentication & Security | HMAC-SHA256 Token Signing & bcrypt | Unsigned cookies vulnerable to role escalation | Built server-side signed payload verification in `lib/auth.ts` |
-| **Week 9–10** | Testing & CI Hardening | Vitest + Jest + Selenium + CI | Next.js 16.4.0 CVE security advisory | Applied automated security patch upgrade to Next.js 16.4.6 |
+| **Day 1–3** | Requirement Analysis & Catalog | Next.js App Router & Tailwind CSS | Schema design for footwear EU sizing & discounts | Separated variant stock (`sizes: []`) from base product info |
+| **Day 4–6** | Cart & Pricing Engine | React Context API & localStorage | State desynchronization on page refresh | Implemented client-side hydration check in `CartContext.tsx` |
+| **Day 7–9** | Order Tracking & Storage | Local JSON Fallback vs MongoDB Atlas | Managing persistent data when Atlas cluster is unreachable | Designed Repository pattern in `lib/data-store.ts` for zero downtime |
+| **Day 10–12** | Authentication & Security | HMAC-SHA256 Token Signing & bcrypt | Unsigned cookies vulnerable to role escalation | Built server-side signed payload verification in `lib/auth.ts` |
+| **Day 13–15** | Testing & CI Hardening | Vitest + Jest + Selenium + CI | Next.js 16.4.0 CVE security advisory | Applied automated security patch upgrade to Next.js 16.4.6 |
 
 ---
 

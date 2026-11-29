@@ -1,6 +1,71 @@
 [
   {
     "actor": {
+      "id": "admin-1",
+      "email": "test-admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "TEST_AUDIT_ACTION_1795972074579",
+    "entity": "System",
+    "details": {
+      "note": "Jest test audit entry"
+    },
+    "createdAt": "2026-11-29T17:07:54.579Z"
+  },
+  {
+    "actor": {
+      "id": "admin-1",
+      "email": "test-admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "TEST_AUDIT_ACTION_1795880586479",
+    "entity": "System",
+    "details": {
+      "note": "Jest test audit entry"
+    },
+    "createdAt": "2026-11-28T15:43:06.479Z"
+  },
+  {
+    "actor": {
+      "id": "admin-1",
+      "email": "test-admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "TEST_AUDIT_ACTION_1795880427750",
+    "entity": "System",
+    "details": {
+      "note": "Jest test audit entry"
+    },
+    "createdAt": "2026-11-28T15:40:27.750Z"
+  },
+  {
+    "actor": {
+      "id": "admin-1",
+      "email": "test-admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "TEST_AUDIT_ACTION_1795879373753",
+    "entity": "System",
+    "details": {
+      "note": "Jest test audit entry"
+    },
+    "createdAt": "2026-11-28T15:22:53.753Z"
+  },
+  {
+    "actor": {
+      "id": "admin-1",
+      "email": "test-admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "TEST_AUDIT_ACTION_1795878095593",
+    "entity": "System",
+    "details": {
+      "note": "Jest test audit entry"
+    },
+    "createdAt": "2026-11-28T15:01:35.593Z"
+  },
+  {
+    "actor": {
       "id": "guest",
       "email": "sultanularifinbayezeed@gmail.com",
       "role": "guest"
