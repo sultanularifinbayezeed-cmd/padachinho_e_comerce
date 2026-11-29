@@ -1,6 +1,21 @@
 [
   {
     "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entity": "Auth",
+    "entityId": "admin_super_01",
+    "details": {
+      "role": "super_admin"
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-11-29T17:19:16.723Z"
+  },
+  {
+    "actor": {
       "id": "admin-1",
       "email": "test-admin@padachinho.com",
       "role": "super_admin"
