@@ -44,21 +44,21 @@ flowchart LR
 
 ## 3. Breakdown of Increments
 
-### Increment 1: Core Catalog & Static Product Discovery (Weeks 1–2)
+### Increment 1: Core Catalog & Static Product Discovery (Days 1–3)
 - **Delivered Features:**
   - Product model and initial footwear catalog schema.
   - Homepage grid, responsive navigation bar, and footer value badges.
   - `/shop` route with category and price filters.
 - **Outcome:** Working static storefront capable of rendering shoes, images, and pricing.
 
-### Increment 2: Client Cart Management & Pricing Engine (Weeks 3–4)
+### Increment 2: Client Cart Management & Pricing Engine (Days 4–6)
 - **Delivered Features:**
   - Global `CartContext` with localStorage client-side caching.
   - Size selection modal and reactive add-to-bag handlers.
   - Coupon discount calculation engine (`PADACHINHO10`, `WELCOMEBD`).
 - **Outcome:** Fully interactive shopping cart with live subtotal and discount updates.
 
-### Increment 3: Checkout, Cash on Delivery & Order Tracking (Weeks 5–6)
+### Increment 3: Checkout, Cash on Delivery & Order Tracking (Days 7–9)
 - **Delivered Features:**
   - Multi-district checkout form with address validation.
   - Guest order placement and unique tracking token generator.
@@ -66,14 +66,14 @@ flowchart LR
   - Local JSON persistence engine (`/data/orders.json`).
 - **Outcome:** End-to-end customer purchasing lifecycle from product selection to confirmed order.
 
-### Increment 4: Authentication, RBAC & Admin Dashboard (Weeks 7–8)
+### Increment 4: Authentication, RBAC & Admin Dashboard (Days 10–12)
 - **Delivered Features:**
   - HMAC-SHA256 session token cookies (`CUSTOMER_COOKIE`, `ADMIN_COOKIE`).
   - Super Admin and Manager privilege gates (`hasAdminPermission`).
   - Complete `/admin` portal: inventory management, product CRUD, and audit logging (`models/AuditLog.ts`).
 - **Outcome:** Administrative management with role enforcement and auditable event tracking.
 
-### Increment 5: Testing, Security Hardening & CI/CD (Weeks 9–10)
+### Increment 5: Testing, Security Hardening & CI/CD (Days 13–15)
 - **Delivered Features:**
   - Next.js security advisory upgrade (`16.4.0` -> `16.4.6`).
   - Unit test suite: 48 automated tests across Vitest (frontend) and Jest (backend).
