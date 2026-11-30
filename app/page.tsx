@@ -417,12 +417,12 @@ export default function Home() {
                 Browse All Footwear
               </Link>
               <a
-                href="https://wa.me/8801628376836"
+                href="https://wa.me/8801875182356"
                 target="_blank"
                 rel="noreferrer"
                 className="px-6 py-3.5 rounded-xl bg-teal-600/30 hover:bg-teal-600/50 text-teal-200 border border-teal-500/40 font-bold text-sm transition"
               >
-                Chat on WhatsApp (+880 1628-376836)
+                Chat on WhatsApp (+880 1875182356)
               </a>
             </div>
           </div>

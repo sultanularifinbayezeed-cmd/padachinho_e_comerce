@@ -13,7 +13,7 @@ export default function FAQPage() {
     },
     {
       q: "What is your size exchange policy?",
-      a: "We offer a 7-day hassle-free size exchange. Simply log into your customer account or message our WhatsApp desk at +880 1628-376836 to request a replacement size.",
+      a: "We offer a 7-day hassle-free size exchange. Simply log into your customer account or message our WhatsApp desk at +880 1875182356 to request a replacement size.",
     },
     {
       q: "How long does delivery take?",

@@ -144,7 +144,7 @@ export default function Navbar() {
 
             {/* Support hotline (desktop) */}
             <a
-              href="tel:+8801628376836"
+              href="tel:+8801875182356"
               className="hidden xl:flex items-center gap-2 text-xs text-slate-600 hover:text-slate-900 border-r border-slate-200 pr-4"
             >
               <div className="w-7 h-7 rounded-full bg-teal-50 flex items-center justify-center text-teal-600">
@@ -152,7 +152,7 @@ export default function Navbar() {
               </div>
               <div className="text-left">
                 <p className="text-[10px] text-slate-400 uppercase tracking-wider">Help Desk</p>
-                <p className="font-semibold text-slate-800">01628-376836</p>
+                <p className="font-semibold text-slate-800">01875182356</p>
               </div>
             </a>
 
@@ -400,11 +400,11 @@ export default function Navbar() {
             <div className="p-4 border-t border-slate-100 bg-slate-50">
               <p className="text-xs text-slate-500 mb-1">Customer Care & Orders:</p>
               <a
-                href="tel:+8801628376836"
+                href="tel:+8801875182356"
                 className="flex items-center gap-2 font-bold text-slate-900 text-sm hover:text-teal-600"
               >
                 <Phone className="w-4 h-4 text-teal-600" />
-                +880 1628-376836
+                +880 1875182356
               </a>
               <p className="text-[11px] text-slate-400 mt-2">
                 Every Step Has A Story · Dhaka, Bangladesh

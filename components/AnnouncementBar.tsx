@@ -24,11 +24,11 @@ export default function AnnouncementBar() {
           </span>
           <span className="text-slate-600 hidden lg:inline">|</span>
           <a
-            href="tel:+8801628376836"
+            href="tel:+8801875182356"
             className="inline-flex items-center gap-1 hover:text-white transition-colors"
           >
             <Phone className="w-3 h-3 text-teal-400" />
-            <span>Hotline: +880 1628-376836</span>
+            <span>Hotline: +880 1875182356</span>
           </a>
           <span className="text-slate-600">|</span>
           <Link href="/shop" className="text-teal-400 hover:text-teal-300 font-semibold underline underline-offset-2">

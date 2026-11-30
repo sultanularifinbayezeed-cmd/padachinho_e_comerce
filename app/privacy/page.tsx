@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-lg font-bold text-slate-900">5. Data Deletion Requests</h2>
             <p>
-              Customers may request deletion of their account profile and addresses at any time by contacting us at <strong>privacy@padachinho.com</strong> or via WhatsApp at <strong>+880 1628-376836</strong>, subject to statutory order audit retention obligations.
+              Customers may request deletion of their account profile and addresses at any time by contacting us at <strong>privacy@padachinho.com</strong> or via WhatsApp at <strong>+880 1875182356</strong>, subject to statutory order audit retention obligations.
             </p>
           </section>
         </div>

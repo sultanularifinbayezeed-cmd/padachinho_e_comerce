@@ -1,95 +1,5 @@
 [
   {
-    "name": "pankaz",
-    "slug": "pankaz",
-    "category": "High Tops",
-    "gender": "Unisex",
-    "price": 150,
-    "originalPrice": 1946,
-    "discountPercent": 92,
-    "rating": 4.8,
-    "reviewCount": 0,
-    "image": "/uploads/product_1792212583260_4e43d5b45f1653a6.jpg",
-    "images": [
-      "/shosewhitehigh.png",
-      "/uploads/product_1792212583260_4e43d5b45f1653a6.jpg"
-    ],
-    "colors": [
-      {
-        "name": "Stealth Black",
-        "hex": "#111111",
-        "image": "/uploads/product_1792212583260_4e43d5b45f1653a6.jpg"
-      }
-    ],
-    "sizes": [
-      "38",
-      "39",
-      "40",
-      "41",
-      "42",
-      "43",
-      "44"
-    ],
-    "variantStock": [
-      {
-        "size": "38",
-        "color": "Stealth Black",
-        "stock": 25
-      },
-      {
-        "size": "39",
-        "color": "Stealth Black",
-        "stock": 25
-      },
-      {
-        "size": "40",
-        "color": "Stealth Black",
-        "stock": 25
-      },
-      {
-        "size": "41",
-        "color": "Stealth Black",
-        "stock": 25
-      },
-      {
-        "size": "42",
-        "color": "Stealth Black",
-        "stock": 25
-      },
-      {
-        "size": "43",
-        "color": "Stealth Black",
-        "stock": 25
-      },
-      {
-        "size": "44",
-        "color": "Stealth Black",
-        "stock": 25
-      }
-    ],
-    "totalStock": 0,
-    "description": "Premium canvas footwear handcrafted with breathable weave and vulcanized sole.",
-    "features": [
-      "12oz heavy-duty canvas",
-      "Memory foam insole",
-      "Anti-skid vulcanized rubber"
-    ],
-    "inStock": true,
-    "isFeatured": true,
-    "isNewArrival": true,
-    "isBestSeller": false,
-    "isFlashDeal": false,
-    "sku": "PDC-HI-8379",
-    "material": "100% Breathable Cotton Canvas",
-    "soleType": "Vulcanized Anti-Skid Rubber",
-    "status": "active",
-    "id": "PDC-88380",
-    "createdAt": "2026-10-17T04:49:48.380Z",
-    "updatedAt": "2026-10-17T05:07:29.685Z",
-    "colorName": "Stealth Black",
-    "colorHex": "#111111"
-  },
-  {
     "id": "1",
     "name": "Classic Canvas High Top",
     "slug": "classic-canvas-high-top",
@@ -351,7 +261,7 @@
       {
         "size": "39",
         "color": "Classic Tux Black",
-        "stock": 24
+        "stock": 21
       },
       {
         "size": "40",
@@ -379,9 +289,9 @@
         "stock": 25
       }
     ],
-    "totalStock": 199,
+    "totalStock": 196,
     "createdAt": "2026-10-15T16:51:08.999Z",
-    "updatedAt": "2026-10-15T17:01:38.103Z"
+    "updatedAt": "2026-11-30T01:18:48.876Z"
   },
   {
     "id": "4",

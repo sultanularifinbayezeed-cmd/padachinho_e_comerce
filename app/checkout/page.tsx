@@ -754,7 +754,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-teal-600 shrink-0" />
-                  <span>Support: +880 1628-376836</span>
+                  <span>Support: +880 1875182356</span>
                 </div>
               </div>
             </div>

@@ -26,8 +26,8 @@ export default function ContactPage() {
             <h3 className="font-bold text-slate-900 text-base">Helpline & WhatsApp</h3>
             <p className="text-xs text-slate-500">Available 10:00 AM – 10:00 PM</p>
             <p className="text-sm font-bold text-slate-900">
-              <a href="tel:+8801628376836" className="hover:text-teal-600">
-                +880 1628-376836
+              <a href="tel:+8801875182356" className="hover:text-teal-600">
+                +880 1875182356
               </a>
             </p>
           </div>

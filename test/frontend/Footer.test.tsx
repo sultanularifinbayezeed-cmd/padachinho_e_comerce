@@ -22,7 +22,7 @@ describe("Footer component", () => {
   it("renders customer service contact details", () => {
     render(<Footer />);
 
-    expect(screen.getAllByText("+880 1628-376836").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("+880 1875182356").length).toBeGreaterThan(0);
     expect(screen.getByText("info@padachinho.com")).toBeInTheDocument();
   });
 });

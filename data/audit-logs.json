@@ -1,6 +1,79 @@
 [
   {
     "actor": {
+      "id": "cust_1792083432890",
+      "email": "sultanularifinbayezeed@gmail.com",
+      "role": "customer"
+    },
+    "action": "ORDER_PLACED",
+    "entity": "Order",
+    "entityId": "PDC-528881-683",
+    "details": {
+      "total": 1560,
+      "itemsCount": 1
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-11-30T01:18:48.887Z"
+  },
+  {
+    "actor": {
+      "id": "admin-1",
+      "email": "test-admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "TEST_AUDIT_ACTION_1796000208600",
+    "entity": "System",
+    "details": {
+      "note": "Jest test audit entry"
+    },
+    "createdAt": "2026-11-30T00:56:48.600Z"
+  },
+  {
+    "actor": {
+      "id": "cust_1792083432890",
+      "email": "sultanularifinbayezeed@gmail.com",
+      "role": "customer"
+    },
+    "action": "ORDER_PLACED",
+    "entity": "Order",
+    "entityId": "PDC-621493-528",
+    "details": {
+      "total": 3050,
+      "itemsCount": 1
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-11-30T00:47:01.500Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "PRODUCT_DELETE",
+    "entity": "Product",
+    "entityId": "PDC-88380",
+    "details": {},
+    "ipAddress": "::1",
+    "createdAt": "2026-11-30T00:43:27.724Z"
+  },
+  {
+    "actor": {
+      "id": "admin_super_01",
+      "email": "admin@padachinho.com",
+      "role": "super_admin"
+    },
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "entity": "Auth",
+    "entityId": "admin_super_01",
+    "details": {
+      "role": "super_admin"
+    },
+    "ipAddress": "::1",
+    "createdAt": "2026-11-30T00:43:11.273Z"
+  },
+  {
+    "actor": {
       "id": "admin_super_01",
       "email": "admin@padachinho.com",
       "role": "super_admin"

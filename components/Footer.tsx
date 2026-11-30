@@ -53,7 +53,7 @@ export default function Footer() {
             </div>
             <div>
               <h4 className="text-sm font-bold text-white">Dedicated Support</h4>
-              <p className="text-xs text-slate-400 mt-0.5">Call or WhatsApp: +880 1628-376836</p>
+              <p className="text-xs text-slate-400 mt-0.5">Call or WhatsApp: +880 1875182356</p>
             </div>
           </div>
         </div>
@@ -87,11 +87,11 @@ export default function Footer() {
                 Order Helpline:
               </p>
               <a
-                href="tel:+8801628376836"
+                href="tel:+8801875182356"
                 className="text-lg font-bold text-white hover:text-teal-400 transition flex items-center gap-2"
               >
                 <Phone className="w-4 h-4 text-teal-400" />
-                +880 1628-376836
+                +880 1875182356
               </a>
               <p className="text-xs text-slate-500 mt-1">Available 10:00 AM – 10:00 PM (Daily)</p>
             </div>
@@ -193,7 +193,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>+880 1628-376836</span>
+                <span>+880 1875182356</span>
               </li>
             </ul>
 

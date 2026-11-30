@@ -18,7 +18,7 @@ describe("AnnouncementBar component", () => {
 
   it("renders customer support hotline", () => {
     render(<AnnouncementBar />);
-    const hotline = screen.getByText("Hotline: +880 1628-376836");
+    const hotline = screen.getByText("Hotline: +880 1875182356");
     expect(hotline).toBeInTheDocument();
   });
 

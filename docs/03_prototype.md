@@ -13,7 +13,7 @@ The user interface is engineered with a **mobile-first, frictionless shopping ex
 ### Homepage & Product Card Layout
 ```text
 +-------------------------------------------------------------------------+
-| [Sparkles] Seasonal Drop: Use code PADACHINHO10 for 10% off  | +880 1628 |
+| [Sparkles] Seasonal Drop: Use code PADACHINHO10 for 10% off  | +880 1875 |
 +-------------------------------------------------------------------------+
 | [LOGO] PADACHINHO      [ Search shoes... ]       (Wishlist: 2) [Cart: 3] |
 | Categories: [All] [Sneakers] [Loafers] [Formal] [Deals]                 |
@@ -33,7 +33,7 @@ The user interface is engineered with a **mobile-first, frictionless shopping ex
 | VALUE BADGES:                                                           |
 | [Truck] Nationwide   [Shield] Cash on Delivery   [Rotate] 7-Day Exchang|
 +-------------------------------------------------------------------------+
-| FOOTER: Uttara, Dhaka | Hotline: +880 1628-376836 | © 2026 Padachinho   |
+| FOOTER: Uttara, Dhaka | Hotline: +880 1875182356 | © 2026 Padachinho   |
 +-------------------------------------------------------------------------+
 ```
 

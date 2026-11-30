@@ -52,8 +52,8 @@ export default function ReturnsPolicyPage() {
             <h2 className="text-lg font-bold text-slate-900">4. Need Instant Support?</h2>
             <p>
               Our Dhaka exchange desk is open daily 10:00 AM – 10:00 PM. Call or chat with us at{" "}
-              <a href="tel:+8801628376836" className="text-teal-700 font-bold underline">
-                +880 1628-376836
+              <a href="tel:+8801875182356" className="text-teal-700 font-bold underline">
+                +880 1875182356
               </a>
               .
             </p>

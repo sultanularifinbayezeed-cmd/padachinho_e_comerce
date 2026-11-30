@@ -65,7 +65,7 @@ function OrderSuccessContent() {
   }, []);
 
   const displayOrderId = order?.orderId || paramOrderId || "PDC-DEMO-2026";
-  const whatsappNumber = "8801628376836";
+  const whatsappNumber = "8801875182356";
 
   const whatsappMessage = order
     ? `Assalamu Alaikum Padachinho, I placed demo order #${order.orderId} for ${order.customer.name} (Phone: ${order.customer.phone}). Total: ৳${order.financials.finalTotal}.`
@@ -255,8 +255,8 @@ function OrderSuccessContent() {
 
           <p className="text-xs text-slate-400">
             Questions about your order? Call our customer care desk at{" "}
-            <a href="tel:+8801628376836" className="text-teal-700 font-bold underline">
-              +880 1628-376836
+            <a href="tel:+8801875182356" className="text-teal-700 font-bold underline">
+              +880 1875182356
             </a>
           </p>
         </div>
